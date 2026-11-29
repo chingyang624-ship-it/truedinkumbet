@@ -7,48 +7,34 @@ export default function WelcomeSection() {
         <div className="space-y-8">
           <div>
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              Welcome to Truedinkumbet Australia
-            </h2>
+          One place to understand Truedinkumbet
+        </h2>
             <p className="text-gray-600 leading-relaxed">
-              Truedinkumbet Australia is the official platform representing one
-              of the region's most established online betting brands. Our focus
-              is on delivering a secure, refined, and dependable experience for
-              players who value quality and trust. With a strong reputation
-              across Australia, we uphold high standards in safety,
-              transparency, and responsible gaming.
-            </p>
+          Truedinkumbetaucasino.com brings the brand's game, payment and account information together. Your login, transactions and current offers are handled on Truedinkumbet.com; this guide helps you find the right route before you move between them. Use it for practical answers rather than searching through unrelated pages.
+        </p>
           </div>
 
           <div>
             <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
-              A Curated Gaming Experience
-            </h2>
+          Find games by category
+        </h2>
             <p className="text-gray-600 leading-relaxed">
-              Our platform features a carefully selected range of
-              entertainment—from dynamic slots and real-time live dealer rooms
-              to sports and specialty games. Every title is supported by
-              certified providers to ensure fairness, smooth performance, and
-              full compatibility across devices. We pair this with fast
-              transactions, localized payment solutions, and dedicated customer
-              support to maintain a premium user experience.
-            </p>
+          Start with <a href="/slots/" className="text-orange-500 hover:underline">slots</a> for reels and features, <a href="/live-casino/" className="text-orange-500 hover:underline">live casino</a> for dealer tables, <a href="/sports/" className="text-orange-500 hover:underline">sports</a> for market information, or <a href="/fishing/" className="text-orange-500 hover:underline">fishing games</a> for their controls and formats. Check the rules shown for the exact game you open: titles and versions can differ.
+        </p>
           </div>
 
           <div>
             <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
-              Your Gateway to More
-            </h2>
+          Know where to go next
+        </h2>
             <p className="text-gray-600 leading-relaxed mb-6">
-              Explore our essential pages for game collections, promotional
-              highlights, banking guides, and membership support. Each section
-              is designed to help you navigate effortlessly and make informed
-              choices as you enjoy the Truedinkumbet experience.
-            </p>
+          For banking questions, visit <a href="/e-wallet-casino/" className="text-orange-500 hover:underline">payments</a>. For installation and mobile access, use <a href="/app-download/" className="text-orange-500 hover:underline">app download</a>. For sign-in, account checks and support routes, go to the <a href="/info-centre/" className="text-orange-500 hover:underline">Info Centre</a>. Each guide covers a different part of using Truedinkumbet, with a direct route back to your account.
+        </p>
             <a
               href="https://truedinkumbet.com/RFSEOTDK"
               className="inline-block px-8 py-3 bg-orange-500 text-white font-bold rounded-lg hover:bg-orange-600 transition-colors"
             >
-              Play Truedinkumbet Australia!
+              Open Truedinkumbet
             </a>
           </div>
         </div>

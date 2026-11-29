@@ -10,64 +10,54 @@ interface FAQItem {
 
 const faqs: FAQItem[] = [
   {
+    question: "Where should I use my Truedinkumbet account?",
+    answer:
+      "Use Truedinkumbet.com for your account, login, transaction history and current offers. Truedinkumbetaucasino.com contains guides to games, payments, mobile access and account questions, with links to the relevant account routes.",
+  },
+  {
+    question: "Where can I find Truedinkumbet game information?",
+    answer:
+      "Use Slots for reel games and their features, Live Casino for dealer-table formats, Sports for betting-market information, and Fishing for that game category. Read the rules for the exact game version in the account before using it.",
+  },
+  {
+    question: "How do I compare Truedinkumbet payment options?",
+    answer:
+      "Check the methods displayed in your cashier, the currency, deposit and withdrawal support, limits, fees and account-check requirements. A wallet logo or payment name alone does not explain all of those details. The payment guide shows what to look for.",
+  },
+  {
+    question: "Why can a deposit and withdrawal take different amounts of time?",
+    answer:
+      "Deposits and withdrawals follow different steps. A withdrawal can involve an account review before the payment is sent, followed by processing at the receiving provider. Check the status of the individual transaction and the timeframe shown for the selected method.",
+  },
+  {
+    question: "What information helps support trace a pending payment?",
+    answer:
+      "Keep the payment amount, currency, time, selected method and transaction reference together. Check whether the transfer appears in both your provider's records and your Truedinkumbet transaction history. Contact support with those details before sending another payment to resolve the same issue.",
+  },
+  {
+    question: "Which bonus conditions should I read?",
+    answer:
+      "Read the terms attached to the specific offer: eligibility, qualifying deposit, eligible games, wagering requirement, maximum bet, expiry and any withdrawal cap. Deposit matches, free spins and cashback can create different balances and conditions.",
+  },
+  {
+    question: "Where should I check the current welcome offer?",
+    answer:
+      "Check the Promotions section in your Truedinkumbet account and open the terms for the offer available to you. Conditions can depend on the offer and account, so use that current offer page when deciding whether to claim it.",
+  },
+  {
+    question: "How do I find the right mobile installation instructions?",
+    answer:
+      "Open the App Download guide and follow the option available for your device. An Android installation file and a browser shortcut have different setup steps. For an installation problem, note the device, browser and exact message shown before contacting support.",
+  },
+  {
+    question: "Where can I get help with sign-in or account checks?",
+    answer:
+      "Start with the Info Centre for the relevant account topic, then use Truedinkumbet support if you need help with your own account. Keep the question specific: sign-in, an account check, a payment or installation, so it reaches the right support route.",
+  },
+  {
     question: "What licence information does Truedinkumbet publish?",
     answer:
       "The operator publishes Anjouan licence number ALSI-202504032-FI2. Players should verify its current status with the operator and regulator before registering. An international licence does not itself establish authorisation in Australia or any other country.",
-  },
-  {
-    question: "What types of casino games can I play on Truedinkumbet Australia?",
-    answer:
-      "Truedinkumbet offers a wide variety of games including sports betting, live casino games (blackjack, baccarat, roulette), online slots, esports betting, fishing games, and lottery. All games are provided by certified and trusted developers.",
-  },
-  {
-    question: "How do I register for a Truedinkumbet account?",
-    answer:
-      "Registering is simple and takes just a few minutes. Visit our website, click 'Join Now', fill in your personal details, verify your email address, and you're ready to start playing. You'll also need to provide some identification for account verification.",
-  },
-  {
-    question: "How can I deposit money into my Truedinkumbet account?",
-    answer:
-      "Truedinkumbet accepts multiple deposit methods including e-wallets, online banking, bank transfers, and cryptocurrencies (Bitcoin, Tether USDT, Ethereum). Simply log in to your account, navigate to 'Deposit', select your preferred payment method, and follow the instructions.",
-  },
-  {
-    question: "What are the withdrawal methods and how long do they take?",
-    answer:
-      "Truedinkumbet offers various withdrawal methods including e-wallets, bank transfers, and cryptocurrencies. Most withdrawals are processed within 24-48 hours. The exact timeframe depends on your chosen withdrawal method and bank processing times.",
-  },
-  {
-    question: "Is there a Truedinkumbet mobile app?",
-    answer:
-      "Yes, Truedinkumbet offers a dedicated mobile app available for both Android and iOS devices. The app provides a seamless betting and gaming experience with all features available on desktop.",
-  },
-  {
-    question: "How Do I Claim the Truedinkumbet Casino Free Bonus?",
-    answer:
-      "New players can claim the welcome bonus automatically upon registration or after making their first deposit. The bonus typically includes a deposit match and free spins on selected slots. Check the promotions page for current bonus terms and conditions.",
-  },
-  {
-    question: "Is it safe to play and share personal information on Truedinkumbet?",
-    answer:
-      "Absolutely. Truedinkumbet uses SSL encryption and advanced data protection measures to safeguard all transactions and personal information. We are fully compliant with responsible gambling frameworks and undergo regular audits by independent testing agencies.",
-  },
-  {
-    question: "What is the minimum deposit amount to start playing?",
-    answer:
-      "The minimum deposit amount at Truedinkumbet is AUD 10 (or equivalent in other currencies). This low minimum ensures that players of all budgets can enjoy our games and services.",
-  },
-  {
-    question: "How does Truedinkumbet ensure fair play and game integrity?",
-    answer:
-      "Truedinkumbet uses Random Number Generator (RNG) technology certified by Gaming Laboratories International (GLI) to ensure fair play. All games are regularly audited, and we maintain the highest standards of game integrity and player protection.",
-  },
-  {
-    question: "Which online casino is the best in Australia?",
-    answer:
-      "Truedinkumbet is considered one of the best online casinos in Australia because it offers a wide range of games, fast payments, and strong security. Many players choose Truedinkumbet for its trusted reputation and local support services tailored to Australian players.",
-  },
-  {
-    question: "How to win in Online Casino Australia?",
-    answer:
-      "To improve your chances of winning at Truedinkumbet, choose our trusted platform, set a budget before playing, and learn the rules of each game. Playing games with high return-to-player (RTP) rates and using bonuses wisely can also help increase your winnings.",
   },
   {
     question: "Can Australians access every online casino service?",
@@ -75,39 +65,9 @@ const faqs: FAQItem[] = [
       "No blanket claim should be made. Australian rules differ by service and regulate what providers may offer. Check current ACMA guidance and the operator's eligibility terms; do not use a VPN or mirror site to bypass a block or restriction.",
   },
   {
-    question: "Is it safe to play at Truedinkumbet?",
+    question: "Where can I find responsible gambling information?",
     answer:
-      "It is safe to play at Truedinkumbet because we use strong security systems, fast payment methods, and are licensed by reputable authorities. Players should always verify our licenses and read reviews to ensure you're playing at a reliable and secure platform.",
-  },
-  {
-    question: "What is a Welcome Bonus and How can I claim it?",
-    answer:
-      "A Welcome Bonus is a special offer for new players who join Truedinkumbet. To claim it, create an account, make your first deposit, and follow the steps shown on the promotions page. The bonus often includes extra money or free spins to help you start playing.",
-  },
-  {
-    question: "How can I deposit or withdraw from Truedinkumbet?",
-    answer:
-      "To deposit into your Truedinkumbet account, log in, go to the cashier section, choose your payment method, enter the amount, and confirm the transaction. To withdraw, select 'Withdraw,' enter your details and amount, and follow the steps. Truedinkumbet supports e-wallets, bank transfers, and cryptocurrencies for fast and secure payments.",
-  },
-  {
-    question: "Have You Truedinkumbet?",
-    answer:
-      "You must have heard about Truedinkumbet in social media or advertisements. Truedinkumbet is designed to help you get various benefits and promotions. The registration account and deposit system can be done on the official website. There are different types of casino games that are welcoming to you at Truedinkumbet. Let's start the online casino journey with Truedinkumbet.",
-  },
-  {
-    question: "What is the Truedinkumbet APK and how do I download it?",
-    answer:
-      "The Truedinkumbet APK is the Android app file that lets you install the Truedinkumbet mobile casino directly on your phone. To download it, visit the official Truedinkumbet website, find the mobile app section, and follow the steps to install the APK safely. The APK offers faster access to games and smoother performance on Android devices.",
-  },
-  {
-    question: "What is Truedinkumbet alternative link and how can I access it?",
-    answer:
-      "Truedinkumbet alternative links help players access the platform if the main website is blocked or unavailable. To use an alternative link, visit trusted Truedinkumbet sources or contact our customer service to get safe and updated alternative links for reliable access.",
-  },
-  {
-    question: "How can I download the Truedinkumbet App?",
-    answer:
-      "To download the Truedinkumbet App, go to the official Truedinkumbet website and look for the mobile app section. Choose either the Android APK or iOS download link and follow the steps to install the app. The Truedinkumbet App offers smooth gameplay and easy access to casino features on mobile devices.",
+      "Open Responsible Gaming for information about warning signs, setting limits and finding support. If gambling is causing financial stress or feels difficult to control, stop and use independent support rather than treating another session as a solution.",
   },
 ];
 
