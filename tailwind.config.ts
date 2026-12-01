@@ -6,6 +6,7 @@ const config = {
     "./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}",
     "./app/**/*.{astro,html,js,jsx,ts,tsx}",
     "./components/**/*.{astro,html,js,jsx,ts,tsx}",
+    "./_NEXTJS_MIGRATION/components/**/*.{astro,html,js,jsx,ts,tsx}",
   ],
   theme: {
     container: {

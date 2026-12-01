@@ -1,6 +1,9 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import assert from 'node:assert/strict';
 const catalog = JSON.parse(readFileSync('src/data/game-catalog.json','utf8'));
+const css = readdirSync('dist/_astro').filter(file=>file.endsWith('.css')).map(file=>readFileSync('dist/_astro/'+file,'utf8')).join('\n');
+assert(css.includes('.md\\:w-72'), 'Active React component responsive search width is missing');
+assert(css.includes('.lg\\:grid-cols-6'), 'Active React component provider grid breakpoint is missing');
 const routes = {slots:'/slots/',live:'/live-casino/',sports:'/sports/',fishing:'/fishing/'};
 const site='https://truedinkumbetaucasino.com';
 const sitemap=readFileSync('dist/sitemap.xml','utf8');
@@ -36,6 +39,7 @@ assert.equal(catalog.providers.fishing.length,5);
 const home=decode(readFileSync('dist/index.html','utf8'));
 for(const name of ['Egypt Fire 2','Thunder Coins XXL','Pragmatic Play Live','SexyBCRT']) assert(home.includes(name),'Homepage sync: '+name);
 for(const oldName of ['Candy Bonanza','Triple Panda','Magical Lamp']) assert(!home.includes(oldName),'Outdated homepage game label: '+oldName);
+assert.equal((home.match(/data-overview-provider-id="/g)||[]).length,8,'Homepage provider overview');
 const slots=readFileSync('dist/slots/index.html','utf8');
 for(const game of catalog.featuredSlots) assert(decode(slots).includes(game.name),'Featured slot: '+game.name);
 assert(!/RTP:\s*97\.05|RTP 96\.73/.test(slots),'Unverified fixed RTP badge');
