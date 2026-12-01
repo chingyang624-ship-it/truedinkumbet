@@ -15,6 +15,7 @@ export default function Header() {
   ];
 
   const blogItems = [
+    { name: "Australia Guides", href: "/guides/" },
     { name: "Casino Review", href: "/blog/category/casino-review" },
     { name: "Crypto casino", href: "/crypto-casino" },
     { name: "Reviews", href: "/reviews" },
