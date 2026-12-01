@@ -1,7 +1,7 @@
 export default function LiveCasinoHeroSection() {
   return (
     <section className="w-full">
-      <a href="#" className="block w-full">
+      <a href="#provider-directory" className="block w-full">
         <img
           alt="Truedinkumbet Live Casino Banner"
           loading="lazy"
