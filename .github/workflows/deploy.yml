@@ -41,6 +41,9 @@ jobs:
       - name: Verify game directory pages
         run: node scripts/verify-game-catalog.mjs
 
+      - name: Verify search tools and discovery links
+        run: node scripts/verify-search-growth.mjs
+
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v3
         with:
@@ -70,6 +73,8 @@ jobs:
         run: pnpm run build
         env:
           NODE_OPTIONS: "--max-old-space-size=4096"
+      - name: Verify search tools and discovery links
+        run: node scripts/verify-search-growth.mjs
       - name: Verify published homepage brand signals
         run: |
           node --input-type=module <<'NODE'
@@ -97,3 +102,4 @@ jobs:
         run: node scripts/verify-au-content.mjs
       - name: Verify game directory pages and image availability
         run: node scripts/verify-game-catalog.mjs --assets
+

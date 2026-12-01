@@ -4,16 +4,16 @@ import Header from '@components/Header';
 import Footer from '@components/Footer';
 import GuideCards from '../../components/GuideCards.astro';
 ---
-<Layout title="Australia Guides: Summer Sport, Payments & Mobile | Truedinkumbet" description="Australian summer sport dates, WBBL and BBL schedules, Australian Open 2027, local start-time conversions and practical PayID, PayTo and mobile guides.">
+<Layout title="Australia Guides & Game Tools | Truedinkumbet" description="Australian sport dates, a city time converter, baccarat rules, an RTP calculator and clear PayID, PayTo and mobile guides.">
   <Header client:load />
   <main class="pt-24 pb-16 bg-gray-50 min-h-screen">
     <div class="max-w-6xl mx-auto px-4">
       <nav class="text-sm text-gray-600 mb-9" aria-label="Breadcrumb"><a href="/" class="hover:underline">Home</a> / Australia guides</nav>
       <p class="text-sm font-bold uppercase tracking-widest text-orange-700 mb-3">Truedinkumbet Australia</p>
       <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-5">Australia guides</h1>
-      <p class="text-lg text-gray-600 max-w-3xl mb-4">Summer sport calendars, local match times and clear payment explanations. Each guide shows its checked date and links to the original event or service information.</p>
+      <p class="text-lg text-gray-600 max-w-3xl mb-4">Summer sport calendars, Australian city time conversion, game rules and clear payment explanations. Each guide shows its checked date and links to the original information.</p>
       <p class="text-sm text-gray-500 mb-10">Updated <time datetime="2026-12-02">2 December 2026</time></p>
-      <GuideCards />
+      <GuideCards headingLevel={2} />
       <section class="bg-white border border-gray-200 rounded-xl p-7 mt-10">
         <h2 class="text-2xl font-bold text-gray-900 mb-3">Need help with your Truedinkumbet account?</h2>
         <p class="text-gray-600 mb-5">Use these practical guides for mobile access and payment questions.</p>
@@ -26,3 +26,4 @@ import GuideCards from '../../components/GuideCards.astro';
   </main>
   <Footer client:load />
 </Layout>
+

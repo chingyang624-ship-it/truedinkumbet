@@ -1,5 +1,6 @@
+import { growthGuides } from './growth-guides';
 export interface GuideSection { id: string; heading: string; html: string; }
-export interface Guide { slug: string; title: string; shortTitle: string; category: string; description: string; intro: string; readMinutes: number; converter?: boolean; sections: GuideSection[]; sources: { label: string; url: string }[]; }
+export interface Guide { slug: string; title: string; shortTitle: string; category: string; description: string; intro: string; readMinutes: number; converter?: boolean; tool?: 'rtp'; sections: GuideSection[]; sources: { label: string; url: string }[]; }
 export const CONTENT_DATE = '2026-12-02';
 export const guides: Guide[] = [
   {
@@ -176,14 +177,24 @@ export const guides: Guide[] = [
   },
   {
     "slug": "australian-sport-time-zones",
-    "title": "Australian Sports Time Zones: AEDT, AEST & Perth Start Times",
-    "shortTitle": "Australian start-time converter",
+    "title": "Australian Time Zone Converter: Sydney, Perth & AEST",
+    "shortTitle": "Australian city time converter",
     "category": "Match planning",
-    "description": "Convert the WBBL 2026 finals schedule by Australian city and understand AEDT, AEST, ACDT, ACST and AWST for summer sport.",
-    "intro": "A match time copied without a time zone is easy to misread. This guide turns the WBBL finals schedule into local city times and gives you a reusable way to check summer sport fixtures.",
+    "description": "Convert a date and time between Sydney, Perth, Brisbane and eight Australian cities. Check AEDT, AEST, AWST, daylight saving and changes of day.",
+    "intro": "Convert any date and time between eight Australian cities, then compare the same moment across the country. The selected date controls daylight saving, including Sydney–Perth summer and winter differences.",
     "readMinutes": 4,
     "converter": true,
     "sections": [
+      {
+        "id": "sydney-perth",
+        "heading": "Sydney to Perth time: two hours or three hours?",
+        "html": "<p>For these cities, Sydney is three hours ahead of Perth while Sydney observes daylight saving, and two hours ahead during Sydney standard time. Perth remains on AWST. For example, 7:00 pm in Sydney is 4:00 pm in Perth on 2 December 2026, but 5:00 pm in Perth on 2 July 2027.</p><p>Do not enter a Sydney summer clock as AEST when the fixture says AEDT. Select Sydney and the actual date above so the tool resolves the city’s seasonal rules. Both the converted time and date are displayed: a late-night event can move onto a different calendar day.</p>"
+      },
+      {
+        "id": "fixed-zones",
+        "heading": "AEDT to AEST, AEST to AWST and AEDT to AWST",
+        "html": "<div class=\"table-wrap\"><table><thead><tr><th>Conversion</th><th>Clock difference</th><th>Example</th></tr></thead><tbody><tr><td>AEDT → AEST</td><td>Subtract 1 hour</td><td>7:00 pm → 6:00 pm</td></tr><tr><td>AEST → AWST</td><td>Subtract 2 hours</td><td>7:00 pm → 5:00 pm</td></tr><tr><td>AEDT → AWST</td><td>Subtract 3 hours</td><td>7:00 pm → 4:00 pm</td></tr></tbody></table></div><p>These are conversions between the named offsets. A city does not necessarily use the same abbreviation all year. Brisbane stays on AEST, while Sydney and Melbourne switch between AEST and AEDT.</p>"
+      },
       {
         "id": "summer-zones",
         "heading": "Why Sydney and Brisbane show different summer times",
@@ -192,7 +203,7 @@ export const guides: Guide[] = [
       {
         "id": "calendar-method",
         "heading": "A four-part calendar entry that survives interstate travel",
-        "html": "<ol><li><strong>Name the event.</strong> Use the round and both teams when confirmed.</li><li><strong>Keep the original time zone.</strong> “7:20 pm AEDT” is more precise than “7:20 pm Australia”.</li><li><strong>Save the date with its year.</strong> Search results can surface an older season with a similar headline.</li><li><strong>Check the converted city.</strong> A device may display your current zone rather than the venue's zone after you travel.</li></ol><p>The converter above uses named city time zones and the published fixture timestamps. It changes the clock display; it does not predict delays or update results. Follow the official match centre if the schedule changes.</p>"
+        "html": "<ol><li><strong>Name the event.</strong> Use the round and both teams when confirmed.</li><li><strong>Keep the original time zone.</strong> “7:20 pm AEDT” is more precise than “7:20 pm Australia”.</li><li><strong>Save the date with its year.</strong> Search results can surface an older season with a similar headline.</li><li><strong>Check the converted city.</strong> A device may display your current zone rather than the venue's zone after you travel.</li></ol><p>The converter uses your chosen city, date and local time. It does not fetch fixtures or predict delays. At the end of daylight saving, some local times happen twice: choose the first or second occurrence when prompted. A time skipped when clocks move forward is rejected rather than silently changed.</p>"
       },
       {
         "id": "common-mistakes",
@@ -211,5 +222,7 @@ export const guides: Guide[] = [
       }
     ]
   }
+  ...growthGuides,
 ];
 export const guidePath = (slug: string) => `/guides/${slug}/`;
+

@@ -9,6 +9,8 @@ const content = categoryDetails[category];
   <div class="max-w-6xl mx-auto">
     <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Understanding {category === 'live' ? 'live casino games' : category === 'sports' ? 'sports markets' : category === 'fishing' ? 'fishing game controls' : 'slot game formats'}</h2>
     <p class="text-lg text-gray-600 mb-9 max-w-3xl">Compare the format, rules and on-screen settings for the game or market you choose.</p>
+    {category === 'slots' && <p class="bg-orange-50 border border-orange-200 rounded-xl p-6 mb-8 text-gray-700">Learn what a game percentage means in our <a href="/guides/slot-rtp-volatility/" class="font-semibold text-orange-800 underline">RTP and volatility guide with a theoretical-loss calculator</a>.</p>}
+    {category === 'live' && <p class="bg-orange-50 border border-orange-200 rounded-xl p-6 mb-8 text-gray-700">New to the card totals? Read <a href="/guides/how-to-play-baccarat/" class="font-semibold text-orange-800 underline">baccarat rules, card values and worked hands</a> before comparing table formats.</p>}
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">{content.formats.map(format=><div class="bg-gray-50 border border-gray-200 rounded-xl p-7"><h3 class="text-xl font-bold text-gray-900 mb-3">{format.title}</h3><p class="text-gray-600 leading-relaxed">{format.text}</p></div>)}</div>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-9">{content.sections.map(section=><section><h3 class="text-xl font-bold text-gray-900 mb-3">{section.heading}</h3><p class="text-gray-600 leading-relaxed">{section.text}</p></section>)}</div>
     {category === 'sports' && <div class="bg-orange-50 border border-orange-200 rounded-xl p-7 mt-10"><h3 class="text-xl font-bold text-gray-900 mb-4">Australian summer sport guides</h3><div class="flex flex-wrap gap-x-7 gap-y-3 font-semibold text-orange-800"><a href="/guides/wbbl-final-2026-date-time-australia/" class="hover:underline">WBBL final →</a><a href="/guides/bbl-2026-27-dates-schedule/" class="hover:underline">BBL 2026–27 →</a><a href="/guides/australian-open-2027-dates/" class="hover:underline">Australian Open 2027 →</a><a href="/guides/australian-sport-time-zones/" class="hover:underline">City start-time converter →</a></div></div>}
@@ -22,3 +24,4 @@ const content = categoryDetails[category];
     <div class="flex flex-wrap gap-6 mt-6 font-semibold text-orange-700"><a href="/app-download/" class="hover:underline">Mobile access help →</a><a href="/e-wallet-casino/" class="hover:underline">Payment guide →</a><a href="/responsible-gaming/" class="hover:underline">Responsible gaming →</a></div>
   </div>
 </section>
+
