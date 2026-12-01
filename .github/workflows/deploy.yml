@@ -35,6 +35,9 @@ jobs:
         env:
           NODE_OPTIONS: "--max-old-space-size=4096"
 
+      - name: Verify Australia content and metadata
+        run: node scripts/verify-au-content.mjs
+
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v3
         with:
@@ -87,3 +90,5 @@ jobs:
           assert(organization.sameAs.includes('https://truedinkumbet.com/'), 'Account site relationship missing');
           console.log('Complete build and homepage brand checks passed.');
           NODE
+      - name: Verify Australia content and metadata
+        run: node scripts/verify-au-content.mjs

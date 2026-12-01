@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { guides, guidePath, CONTENT_DATE } from '../data/guides';
 import {
   articles,
   getArticleSlug,
@@ -7,6 +8,8 @@ import {
 
 const SITE_URL = 'https://truedinkumbetaucasino.com';
 const LAST_MODIFIED = '2026-08-10';
+const refreshedPaths = new Set(['/', '/app-download/', '/e-wallet-casino/', '/guides/']);
+const guidePaths = guides.map(guide => guidePath(guide.slug));
 
 const staticPaths = [
   '/',
@@ -30,8 +33,8 @@ const articlePaths = [...new Set(articles.filter(isArticleIndexable).map((articl
 ))];
 
 export const GET: APIRoute = () => {
-  const urls = [...staticPaths, ...articlePaths]
-    .map((path) => `  <url>\n    <loc>${SITE_URL}${path}</loc>\n    <lastmod>${LAST_MODIFIED}</lastmod>\n  </url>`)
+  const urls = [...staticPaths, '/guides/', ...articlePaths, ...guidePaths]
+    .map((path) => `  <url>\n    <loc>${SITE_URL}${path}</loc>\n    <lastmod>${refreshedPaths.has(path) || guidePaths.includes(path) ? CONTENT_DATE : LAST_MODIFIED}</lastmod>\n  </url>`)
     .join('\n');
 
   return new Response(

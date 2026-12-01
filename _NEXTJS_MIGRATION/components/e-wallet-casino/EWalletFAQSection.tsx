@@ -7,47 +7,40 @@ export default function EWalletFAQSection() {
 
   const faqs = [
     {
-      question: "What gaming options does Truedinkumbet E-Wallet Casino offer?",
-      answer:
-        "Truedinkumbet offers a wide range of gaming options including live casino titles, sports betting, fish slot games, and an extensive collection of free credit e-wallet slot games.",
+        "question": "Which e-wallets can I use at Truedinkumbet?",
+        "answer": "Check the current payment screen in your account. Availability can differ by method and account; a general payment guide is not a live list of enabled cashier options."
     },
     {
-      question: "How long has Truedinkumbet been in the gaming industry?",
-      answer:
-        "Truedinkumbet has been a leading name in the gaming industry, nurturing a user base of players across Australia with premium gaming experiences and trusted services.",
+        "question": "Is PayID an e-wallet?",
+        "answer": "No. PayID is an identifier linked to a bank account. PayTo is a separate service involving a payment agreement authorised through your bank."
     },
     {
-      question: "Which top slot game providers are featured at Truedinkumbet?",
-      answer:
-        "Truedinkumbet features games from top-tier providers like NextSpin, SpadeGaming, JILI, Playtech Funky Games, MEGA888, and 918Kiss, ensuring quality and variety.",
+        "question": "Why does my bank show completed while my account shows pending?",
+        "answer": "The bank and merchant record different stages of the transaction. Collect the amount, date, time zone, payment reference and both statuses, then ask account support to trace the existing payment."
     },
     {
-      question: "What types of bonuses does Truedinkumbet offer?",
-      answer:
-        "Truedinkumbet offers a variety of bonuses including free credit offers, welcome bonuses, daily reload bonuses, and referral bonuses. Our e-wallet bonus range occurs in free credit offers, money discounts, and many exclusive prizes.",
+        "question": "Are every deposit and withdrawal instant?",
+        "answer": "Processing depends on the method, bank checks and account review. The time a bank takes to transfer money is separate from the time an account takes to approve a withdrawal."
     },
     {
-      question: "Can I play at Truedinkumbet without making a deposit?",
-      answer:
-        "Yes, Truedinkumbet offers free credit bonuses where you don't need to make any deposit, but we will load your account with the offer value. You can invest that value in different games and win real money.",
+        "question": "Can I withdraw through the method I used to deposit?",
+        "answer": "Check the withdrawal screen and the terms for your selected method. Deposit availability alone does not confirm the same method is available for withdrawals."
     },
     {
-      question: "What e-wallet payment methods are accepted at Truedinkumbet?",
-      answer:
-        "Truedinkumbet accepts various payment methods including Apple Pay, Google Pay, Neteller, and Skrill, along with other methods like FP, Help2Pay, EeziePay, and cryptocurrencies like Bitcoin, Tether, and Ethereum.",
+        "question": "Does every e-wallet deposit qualify for a bonus?",
+        "answer": "Read the specific offer's eligible methods, opt-in rules, expiry and wagering conditions. An accepted payment method may have separate promotion conditions."
     },
     {
-      question: "Is it easy to make deposits and withdrawals at Truedinkumbet?",
-      answer:
-        "Yes, making deposits and withdrawals at Truedinkumbet is straightforward and user-friendly. All payment methods permitted by us are widely used and known for being safe and not taking extensive periods for payment processing.",
-    },
-  ];
+        "question": "What should I send support about a pending payment?",
+        "answer": "Include the amount and currency, date and time zone, bank or wallet status, merchant status and transaction references. Use the account's support channel and keep passwords and one-time login codes private."
+    }
+];
 
   return (
     <section className="w-full bg-gray-50 py-16 px-4">
       <div className="max-w-4xl mx-auto">
         <h2 className="text-4xl font-bold text-center mb-6 text-gray-900">
-          FAQs about E-Wallet Casinos Australia - Truedinkumbet
+          Truedinkumbet payment questions
         </h2>
 
         <p className="text-lg text-gray-700 text-center max-w-2xl mx-auto mb-12 leading-relaxed">
@@ -90,9 +83,7 @@ export default function EWalletFAQSection() {
             Still Have Questions?
           </h3>
           <p className="text-gray-700 mb-6">
-            Our dedicated customer support team is available 24/7 to assist you
-            with any questions or concerns about e-wallet deposits, games,
-            bonuses, or your account.
+            Open the support channel in your account for transaction-specific help. Include the payment reference and current status so the team can identify the payment.
           </p>
           <div className="flex flex-col sm:flex-row gap-4">
             <a

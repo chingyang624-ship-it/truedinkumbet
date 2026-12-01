@@ -1,0 +1,26 @@
+---
+import { guides, guidePath } from '../data/guides';
+interface Props { compact?: boolean; }
+const { compact = false } = Astro.props;
+const selected = compact ? guides.slice(0, 4) : guides;
+---
+<div class="guide-cards">
+  {selected.map(guide => (
+    <a class="guide-card" href={guidePath(guide.slug)}>
+      <span class="guide-category">{guide.category}</span>
+      <h3>{guide.shortTitle}</h3>
+      <p>{guide.description}</p>
+      <span class="guide-read">Read guide <span aria-hidden="true">→</span></span>
+    </a>
+  ))}
+</div>
+<style>
+  .guide-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+  .guide-card{display:flex;flex-direction:column;padding:26px;background:#fff;border:1px solid #e5e7eb;border-radius:12px;color:#1f2937;text-decoration:none;transition:border-color .2s,box-shadow .2s}
+  .guide-card:hover,.guide-card:focus-visible{border-color:#f97316;box-shadow:0 8px 24px #1f293710}
+  .guide-category{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#c2410c}
+  .guide-card h3{font-size:22px;line-height:1.3;font-weight:700;margin:10px 0}
+  .guide-card p{font-size:15px;line-height:1.7;color:#4b5563;margin:0 0 20px}
+  .guide-read{font-size:14px;font-weight:700;margin-top:auto;color:#c2410c}
+  @media(max-width:640px){.guide-cards{grid-template-columns:1fr}.guide-card{padding:22px}}
+</style>

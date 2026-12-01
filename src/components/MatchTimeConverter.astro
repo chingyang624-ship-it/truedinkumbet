@@ -1,0 +1,53 @@
+---
+const cities = [
+  ['Sydney', 'Australia/Sydney'], ['Melbourne', 'Australia/Melbourne'],
+  ['Brisbane', 'Australia/Brisbane'], ['Adelaide', 'Australia/Adelaide'],
+  ['Perth', 'Australia/Perth'], ['Darwin', 'Australia/Darwin'],
+  ['Hobart', 'Australia/Hobart'], ['Canberra', 'Australia/Sydney'],
+];
+---
+<section class="time-converter" aria-labelledby="converter-heading">
+  <p class="eyebrow">Local start time</p>
+  <h2 id="converter-heading">WBBL finals city converter</h2>
+  <div class="converter-fields">
+    <label>Scheduled fixture
+      <select id="fixture-select">
+        <option value="2026-12-05T08:20:00Z">Final · 5 December 2026</option>
+        <option value="2026-12-03T08:10:00Z">Challenger · 3 December 2026</option>
+      </select>
+    </label>
+    <label>Your city
+      <select id="city-select">
+        {cities.map(([city, zone]) => <option value={zone}>{city}</option>)}
+      </select>
+    </label>
+  </div>
+  <output id="converted-time" for="fixture-select city-select" aria-live="polite">Saturday 5 December 2026 at 7:20 pm AEDT</output>
+  <p>Scheduled first ball only. Confirm any fixture changes with Cricket Australia.</p>
+</section>
+<script>
+  const fixture = document.querySelector<HTMLSelectElement>('#fixture-select');
+  const city = document.querySelector<HTMLSelectElement>('#city-select');
+  const output = document.querySelector<HTMLOutputElement>('#converted-time');
+  function updateTime() {
+    if (!fixture || !city || !output) return;
+    output.textContent = new Intl.DateTimeFormat('en-AU', {
+      timeZone: city.value, weekday: 'long', day: 'numeric', month: 'long',
+      year: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short',
+    }).format(new Date(fixture.value));
+  }
+  fixture?.addEventListener('change', updateTime);
+  city?.addEventListener('change', updateTime);
+  updateTime();
+</script>
+<style>
+  .time-converter{background:#fff7ed;border:1px solid #fed7aa;border-radius:14px;padding:28px;margin:32px 0}
+  .eyebrow{color:#c2410c;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin:0 0 8px}
+  h2{font-size:24px;font-weight:700;line-height:1.3;margin:0 0 22px}
+  .converter-fields{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  label{display:block;font-weight:600;font-size:14px;color:#374151}
+  select{display:block;background:white;border:1px solid #d1d5db;border-radius:8px;padding:12px;margin-top:8px;width:100%;font:inherit;color:#111827}
+  output{display:block;font-size:24px;font-weight:700;color:#9a3412;margin:24px 0 12px;line-height:1.4}
+  .time-converter>p:last-child{font-size:13px;color:#6b7280;margin:0;line-height:1.6}
+  @media(max-width:640px){.converter-fields{grid-template-columns:1fr}.time-converter{padding:22px}output{font-size:21px}}
+</style>
