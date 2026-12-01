@@ -38,6 +38,9 @@ jobs:
       - name: Verify Australia content and metadata
         run: node scripts/verify-au-content.mjs
 
+      - name: Verify game directory pages
+        run: node scripts/verify-game-catalog.mjs
+
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v3
         with:
@@ -92,3 +95,5 @@ jobs:
           NODE
       - name: Verify Australia content and metadata
         run: node scripts/verify-au-content.mjs
+      - name: Verify game directory pages and image availability
+        run: node scripts/verify-game-catalog.mjs --assets

@@ -1,0 +1,19 @@
+---
+import { categoryDetails } from '../../data/game-category-content';
+import type { GameCategory } from '../../data/game-category-content';
+interface Props { category: GameCategory; }
+const { category } = Astro.props;
+const content = categoryDetails[category];
+---
+<section class="bg-white px-4 py-12">
+  <div class="max-w-6xl mx-auto">
+    <nav class="text-sm text-gray-500 mb-7" aria-label="Breadcrumb"><a href="/" class="hover:underline">Home</a> / {content.h1.replace('Truedinkumbet ', '')}</nav>
+    <p class="text-sm font-bold tracking-widest uppercase text-orange-700 mb-4">Game directory · Updated 2 December 2026</p>
+    <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-5">{content.h1}</h1>
+    <p class="text-lg text-gray-600 leading-relaxed max-w-4xl mb-7">{content.intro}</p>
+    <div class="flex flex-wrap gap-3">
+      <a href="#provider-directory" class="bg-orange-500 hover:bg-orange-600 text-white rounded-lg px-6 py-3 font-semibold">Browse providers</a>
+      <a href="#game-guide" class="border border-gray-300 hover:border-orange-500 text-gray-800 rounded-lg px-6 py-3 font-semibold">Read the game guide</a>
+    </div>
+  </div>
+</section>

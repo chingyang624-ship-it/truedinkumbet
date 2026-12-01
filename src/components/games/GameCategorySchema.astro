@@ -1,0 +1,19 @@
+---
+import catalog from '../../data/game-catalog.json';
+import { categoryDetails } from '../../data/game-category-content';
+import type { GameCategory } from '../../data/game-category-content';
+interface Props { category: GameCategory; path: string; }
+const { category, path } = Astro.props;
+const content = categoryDetails[category];
+const url = new URL(path, Astro.site).toString();
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'CollectionPage', '@id': url+'#webpage', url, name: content.h1, description: content.description, dateModified: catalog.updated, inLanguage:'en-AU', mainEntity: { '@id': url+'#providers' } },
+    { '@type': 'ItemList', '@id': url+'#providers', name: content.providerHeading, numberOfItems: catalog.providers[category].length, itemListElement: catalog.providers[category].map((entry,index)=>({ '@type':'ListItem', position:index+1, name:entry.name, image:entry.image, url:url+'#provider-'+entry.id })) },
+    { '@type': 'BreadcrumbList', itemListElement: [{ '@type':'ListItem',position:1,name:'Home',item:'https://truedinkumbetaucasino.com/' },{ '@type':'ListItem',position:2,name:content.h1,item:url }] },
+    { '@type':'FAQPage', mainEntity:content.faq.map(item=>({ '@type':'Question', name:item.q, acceptedAnswer:{ '@type':'Answer',text:item.a } })) },
+  ],
+};
+---
+<script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />

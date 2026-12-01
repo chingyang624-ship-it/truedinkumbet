@@ -1,0 +1,24 @@
+---
+import { categoryDetails } from '../../data/game-category-content';
+import type { GameCategory } from '../../data/game-category-content';
+interface Props { category: GameCategory; }
+const { category } = Astro.props;
+const content = categoryDetails[category];
+---
+<section id="game-guide" class="bg-white py-16 px-4 scroll-mt-20">
+  <div class="max-w-6xl mx-auto">
+    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Understanding {category === 'live' ? 'live casino games' : category === 'sports' ? 'sports markets' : category === 'fishing' ? 'fishing game controls' : 'slot game formats'}</h2>
+    <p class="text-lg text-gray-600 mb-9 max-w-3xl">Compare the format, rules and on-screen settings for the game or market you choose.</p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">{content.formats.map(format=><div class="bg-gray-50 border border-gray-200 rounded-xl p-7"><h3 class="text-xl font-bold text-gray-900 mb-3">{format.title}</h3><p class="text-gray-600 leading-relaxed">{format.text}</p></div>)}</div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-9">{content.sections.map(section=><section><h3 class="text-xl font-bold text-gray-900 mb-3">{section.heading}</h3><p class="text-gray-600 leading-relaxed">{section.text}</p></section>)}</div>
+    {category === 'sports' && <div class="bg-orange-50 border border-orange-200 rounded-xl p-7 mt-10"><h3 class="text-xl font-bold text-gray-900 mb-4">Australian summer sport guides</h3><div class="flex flex-wrap gap-x-7 gap-y-3 font-semibold text-orange-800"><a href="/guides/wbbl-final-2026-date-time-australia/" class="hover:underline">WBBL final →</a><a href="/guides/bbl-2026-27-dates-schedule/" class="hover:underline">BBL 2026–27 →</a><a href="/guides/australian-open-2027-dates/" class="hover:underline">Australian Open 2027 →</a><a href="/guides/australian-sport-time-zones/" class="hover:underline">City start-time converter →</a></div></div>}
+  </div>
+</section>
+<section class="bg-gray-50 py-16 px-4">
+  <div class="max-w-4xl mx-auto">
+    <h2 class="text-3xl font-bold text-gray-900 mb-8">{category === 'sports' ? 'Sports' : category === 'live' ? 'Live casino' : category === 'slots' ? 'Slot game' : 'Fishing game'} questions</h2>
+    <div class="space-y-4">{content.faq.map((item,index)=><details open={index===0} class="bg-white border border-gray-200 rounded-xl p-6"><summary class="cursor-pointer font-semibold text-gray-900">{item.q}</summary><p class="text-gray-600 leading-relaxed mt-4">{item.a}</p></details>)}</div>
+    <p class="text-sm text-gray-500 leading-relaxed mt-7">Provider directory checked against the <a href="https://truedinkumbet.com/" class="underline">Truedinkumbet account lobby</a> on <time datetime="2026-12-02">2 December 2026</time>. Open your account for the current game list and settings.</p>
+    <div class="flex flex-wrap gap-6 mt-6 font-semibold text-orange-700"><a href="/app-download/" class="hover:underline">Mobile access help →</a><a href="/e-wallet-casino/" class="hover:underline">Payment guide →</a><a href="/responsible-gaming/" class="hover:underline">Responsible gaming →</a></div>
+  </div>
+</section>

@@ -3,46 +3,49 @@ import Layout from '../layouts/Layout.astro';
 import Header from '@components/Header';
 import Footer from '@components/Footer';
 import SportsHeroSection from '@components/sports/SportsHeroSection';
-import SportsProvidersGrid from '@components/sports/SportsProvidersGrid';
-import SportsTypesSection from '@components/sports/SportsTypesSection';
-import SportsProvidersSection from '@components/sports/SportsProvidersSection';
-import SportsMobileAppSection from '@components/sports/SportsMobileAppSection';
-import SportsFAQSection from '@components/sports/SportsFAQSection';
-import SportsComprehensiveSEOContent from '@components/sports/SportsComprehensiveSEOContent';
-import RelatedGamesSection from '@components/RelatedGamesSection';
+import GameProviderGrid from '@components/games/GameProviderGrid';
 
+import GameCategoryIntro from '../components/games/GameCategoryIntro.astro';
+import GameCategoryGuide from '../components/games/GameCategoryGuide.astro';
+import GameCategorySchema from '../components/games/GameCategorySchema.astro';
+import RelatedGamesSection from '@components/RelatedGamesSection';
+import catalog from '../data/game-catalog.json';
+import { categoryDetails } from '../data/game-category-content';
+const category = 'sports' as const;
+const content = categoryDetails[category];
 const relatedGames = [
   {
-    title: "Online Slots",
-    href: "/slots",
-    image: "https://cdn.builder.io/api/v1/image/assets%2F4dfa7c46dbc1480caa7368c3233e05a7%2Fec5cb21e01854ffdbeca339002ba1d1e",
+    "title": "Online Slots",
+    "href": "/slots/",
+    "image": "https://cdn.builder.io/api/v1/image/assets%2F4dfa7c46dbc1480caa7368c3233e05a7%2Fec5cb21e01854ffdbeca339002ba1d1e",
+    "description": "Browse slot providers, featured game covers and the slot guide."
   },
   {
-    title: "Live Casino",
-    href: "/live-casino",
-    image: "https://cdn.builder.io/api/v1/image/assets%2F4dfa7c46dbc1480caa7368c3233e05a7%2F8c37345aca9d46bebb44b8219a5c1529",
+    "title": "Live Casino",
+    "href": "/live-casino/",
+    "image": "https://cdn.builder.io/api/v1/image/assets%2F4dfa7c46dbc1480caa7368c3233e05a7%2F8c37345aca9d46bebb44b8219a5c1529",
+    "description": "Compare live-game providers and table formats."
   },
   {
-    title: "Fishing Games",
-    href: "/fishing",
-    image: "https://cdn.builder.io/api/v1/image/assets%2F4dfa7c46dbc1480caa7368c3233e05a7%2F159a9265e32840a3a0b88b88fc82f47f",
-  },
+    "title": "Fishing Games",
+    "href": "/fishing/",
+    "image": "https://cdn.builder.io/api/v1/image/assets%2F4dfa7c46dbc1480caa7368c3233e05a7%2F159a9265e32840a3a0b88b88fc82f47f",
+    "description": "Browse fish-shooting providers and learn the controls."
+  }
 ];
 ---
-
-<Layout title="Sports Betting Australia | Markets, Odds & Safety">
+<Layout title={content.title} description={content.description}>
   <div class="min-h-screen flex flex-col">
     <Header client:load />
     <main class="flex-1 pt-16">
       <SportsHeroSection client:load />
-      <SportsProvidersGrid client:load />
-      <SportsTypesSection client:load />
-      <SportsProvidersSection client:load />
-      <SportsMobileAppSection client:load />
-      <SportsFAQSection client:load />
-      <SportsComprehensiveSEOContent client:load />
+      <GameCategoryIntro category={category} />
+      <GameProviderGrid client:load entries={catalog.providers[category]} category={category} heading={content.providerHeading} description={content.providerIntro} />
+      
+      <GameCategoryGuide category={category} />
       <RelatedGamesSection client:load relatedGames={relatedGames} />
     </main>
     <Footer client:load />
   </div>
+  <GameCategorySchema category={category} path="/sports/" />
 </Layout>
