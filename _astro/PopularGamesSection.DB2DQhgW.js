@@ -1,0 +1,1 @@
+import{j as t}from"./jsx-runtime.BjG_zV1W.js";import o from"./FeaturedSlotGames.CDHzczz_.js";import"./game-catalog.BUUlvv4K.js";import"./CatalogImage.iiaH5Uye.js";import"./index.CTbGshLK.js";function a(){return t.jsx(o,{home:!0})}export{a as default};
