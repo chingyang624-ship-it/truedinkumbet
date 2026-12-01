@@ -29,7 +29,7 @@ for (const path of paths) {
     assert(article.citation.length >= 2, 'Original sources: ' + path);
   }
 }
-assert(home.includes('Australian sport &amp; payment guides'), 'Homepage guide entry missing');
+assert(home.replace(/&amp;/g, '&').includes('Australian sport & payment guides'), 'Homepage guide entry missing');
 assert(home.includes('/guides/'), 'Guides not linked from homepage');
 assert(sitemap.includes('<loc>' + site + '/about/</loc>\n    <lastmod>2026-08-10</lastmod>'), 'Untouched page date changed');
 const final = new Date('2026-12-05T08:20:00Z');
