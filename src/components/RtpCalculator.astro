@@ -1,0 +1,50 @@
+<section class="rtp-tool" aria-labelledby="rtp-heading">
+  <h2 id="rtp-heading">RTP and theoretical loss calculator</h2>
+  <p>Explore the arithmetic using a hypothetical RTP. This is an expected-value model, not a prediction of your session or a way to recover losses.</p>
+  <form id="rtp-form"><div class="fields">
+    <label>Stake per round (AUD)<input id="rtp-stake" type="number" min="0.01" max="1000000" step="0.01" value="1" required /></label>
+    <label>Number of rounds<input id="rtp-rounds" type="number" min="1" max="1000000" step="1" value="100" required /></label>
+    <label>Theoretical RTP (%)<input id="rtp-percent" type="number" min="0.01" max="100" step="0.01" value="96" required /></label>
+  </div><button type="submit">Calculate model</button></form>
+  <div id="rtp-result" role="status" aria-live="polite"><dl>
+    <div><dt>Total amount wagered</dt><dd id="rtp-turnover">$100.00</dd></div>
+    <div><dt>Theoretical amount returned</dt><dd id="rtp-return">$96.00</dd></div>
+    <div><dt>Theoretical loss</dt><dd id="rtp-loss">$4.00</dd></div>
+    <div><dt>Theoretical house edge</dt><dd id="rtp-edge">4.00%</dd></div>
+  </dl><p id="rtp-message">Example only: 100 rounds at $1 and 96% RTP. Actual results can be very different, including losing the entire amount available.</p></div>
+  <noscript>Enable JavaScript to change the model. The worked example remains visible above.</noscript>
+</section>
+<script>
+  import { calculateRtpModel } from '../lib/rtp-model.mjs';
+  const form = document.querySelector<HTMLFormElement>('#rtp-form');
+  const stake = document.querySelector<HTMLInputElement>('#rtp-stake')!;
+  const rounds = document.querySelector<HTMLInputElement>('#rtp-rounds')!;
+  const percent = document.querySelector<HTMLInputElement>('#rtp-percent')!;
+  const money = new Intl.NumberFormat('en-AU', { style: 'currency', currency: 'AUD' });
+  const message = document.querySelector<HTMLElement>('#rtp-message')!;
+  function calculate() {
+    try {
+      const model = calculateRtpModel(stake.valueAsNumber, rounds.valueAsNumber, percent.valueAsNumber);
+      for (const [id, value] of [['turnover', model.turnover], ['return', model.expectedReturn], ['loss', model.expectedLoss]] as const) {
+        document.querySelector<HTMLElement>('#rtp-' + id)!.textContent = money.format(value);
+      }
+      document.querySelector<HTMLElement>('#rtp-edge')!.textContent = model.houseEdge.toFixed(2) + '%';
+      message.textContent = 'Mathematical expectation only. It does not show the chance of winning, a guaranteed return or a safe spending amount. Reusing winnings creates more turnover; a deposit and turnover are different figures.';
+    } catch (error) {
+      ['turnover', 'return', 'loss', 'edge'].forEach(id => { document.querySelector<HTMLElement>('#rtp-' + id)!.textContent = '—'; });
+      message.textContent = error instanceof Error ? error.message : 'Check the inputs.';
+    }
+  }
+  form?.addEventListener('submit', event => { event.preventDefault(); if (form.reportValidity()) calculate(); });
+  form?.addEventListener('input', () => { if (form.checkValidity()) calculate(); else {
+    ['turnover', 'return', 'loss', 'edge'].forEach(id => { document.querySelector<HTMLElement>('#rtp-' + id)!.textContent = '—'; });
+    message.textContent = 'Enter valid values to calculate. Previous results have been cleared.';
+  } });
+</script>
+<style>
+  .rtp-tool{padding:26px;background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;margin-bottom:34px}h2{font-size:24px;font-weight:750;line-height:1.3;margin-bottom:14px}p{font-size:15px;line-height:1.75;margin:12px 0;color:#374151}
+  .fields{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin:22px 0}label{font-size:13px;font-weight:650;min-width:0}input{display:block;box-sizing:border-box;width:100%;min-width:0;padding:11px;border:1px solid #d1d5db;border-radius:7px;background:#fff;font:inherit;margin-top:8px}
+  button{background:#c2410c;color:white;padding:12px 20px;border-radius:7px;font-weight:700;cursor:pointer}input:focus-visible,button:focus-visible{outline:3px solid #fb923c;outline-offset:3px}
+  dl{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0}dl>div{background:white;border:1px solid #fed7aa;border-radius:8px;padding:16px}dt{font-size:13px;color:#4b5563}dd{font-size:24px;font-weight:750;color:#9a3412;margin-top:8px}noscript{font-size:13px;display:block}
+  @media(max-width:600px){.fields{grid-template-columns:1fr}.rtp-tool{padding:20px 16px}dl{grid-template-columns:1fr}dd{font-size:22px}}
+</style>

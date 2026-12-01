@@ -57,11 +57,11 @@ export default function Header() {
                 </li>
               ))}
               <li className="inline-block relative group">
-                <span className="font-medium text-gray-800 leading-[52px] flex items-center gap-1 cursor-default text-sm">
-                  Blog
+                <a href="/guides/" className="font-medium text-gray-800 leading-[52px] flex items-center gap-1 text-sm">
+                  Guides
                   <span className="text-xs">▼</span>
-                </span>
-                <ul className="absolute hidden group-hover:block bg-white top-full left-0 w-48 p-4 shadow-lg rounded-lg z-50 mt-0">
+                </a>
+                <ul className="absolute hidden group-hover:block group-focus-within:block bg-white top-full left-0 w-48 p-4 shadow-lg rounded-lg z-50 mt-0">
                   {blogItems.map((item) => (
                     <li key={item.name}>
                       <a
@@ -172,3 +172,4 @@ export default function Header() {
     </header>
   );
 }
+

@@ -3,6 +3,8 @@ import Layout from '../../layouts/Layout.astro';
 import Header from '@components/Header';
 import Footer from '@components/Footer';
 import MatchTimeConverter from '../../components/MatchTimeConverter.astro';
+import CityTimeConverter from '../../components/CityTimeConverter.astro';
+import RtpCalculator from '../../components/RtpCalculator.astro';
 import { guides, guidePath, CONTENT_DATE } from '../../data/guides';
 import type { Guide } from '../../data/guides';
 export function getStaticPaths() {
@@ -11,7 +13,8 @@ export function getStaticPaths() {
 interface Props { guide: Guide; }
 const { guide } = Astro.props;
 const url = new URL(guidePath(guide.slug), Astro.site).toString();
-const related = guides.filter(item => item.slug !== guide.slug).slice(0, 3);
+const related = guides.filter(item => item.slug !== guide.slug)
+  .sort((a, b) => Number(b.category === guide.category) - Number(a.category === guide.category)).slice(0, 3);
 const structuredData = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -46,7 +49,8 @@ const structuredData = {
       </header>
       <div class="article-grid">
         <article class="article-body">
-          {guide.converter && <MatchTimeConverter />}
+          {guide.slug === 'australian-sport-time-zones' ? <CityTimeConverter /> : guide.converter && <MatchTimeConverter />}
+          {guide.tool === 'rtp' && <RtpCalculator />}
           {guide.sections.map(section => (
             <section id={section.id}><h2>{section.heading}</h2><div set:html={section.html} /></section>
           ))}
@@ -95,3 +99,4 @@ const structuredData = {
   @media(max-width:900px){.article-grid{grid-template-columns:1fr}.article-aside{display:grid;grid-template-columns:1fr 1fr;gap:20px}}
   @media(max-width:640px){.guide-main{padding:90px 16px 48px}.article-body{padding:24px 18px}.article-aside{display:block}.article-intro{font-size:17px}.article-body h2{font-size:23px}.breadcrumb{margin-bottom:26px}}
 </style>
+

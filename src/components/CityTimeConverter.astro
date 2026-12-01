@@ -1,0 +1,68 @@
+---
+import { CITIES, formatCityTime } from '../lib/australian-time.mjs';
+const example = new Date('2026-12-02T08:00:00Z');
+---
+<section class="city-tool" aria-labelledby="city-tool-heading">
+  <p class="tool-label">Australian city time converter</p>
+  <h2 id="city-tool-heading">Convert your own date and time</h2>
+  <p>Choose the city where a time was announced. The date determines whether daylight saving applies.</p>
+  <form id="city-time-form">
+    <div class="fields">
+      <label>From city<select name="source" id="source-city">{CITIES.map(([city, zone], index) => <option value={index}>{city}</option>)}</select></label>
+      <label>Date in that city<input id="source-date" name="date" type="date" value="2026-12-02" min="2000-01-01" max="2100-12-31" required /></label>
+      <label>Local time<input id="source-time" name="time" type="time" value="19:00" required /></label>
+      <label>To city<select name="destination" id="destination-city">{CITIES.map(([city, zone], index) => <option value={index} selected={city === 'Perth'}>{city}</option>)}</select></label>
+    </div>
+    <label class="repeat-field" id="repeat-field" hidden>When clocks repeat this time<select id="clock-occurrence"><option value="earlier">First occurrence (before clocks go back)</option><option value="later">Second occurrence (after clocks go back)</option></select></label>
+    <button type="submit">Convert time</button>
+  </form>
+  <p class="result" id="city-time-result" role="status" aria-live="polite">Sydney 7:00 pm on 2 December 2026 → Perth 4:00 pm on the same day.</p>
+  <p id="city-time-note">Example conversion. Change the fields to convert your own event.</p>
+  <div class="table-wrap"><table><caption>Same moment across eight Australian cities</caption><thead><tr><th scope="col">City</th><th scope="col">Local date and time</th></tr></thead><tbody>{CITIES.map(([city, zone], index) => <tr><th scope="row">{city}</th><td data-city-output={index}>{formatCityTime(example, zone)}</td></tr>)}</tbody></table></div>
+  <noscript>Interactive conversion needs JavaScript. The example and city table remain available above.</noscript>
+</section>
+<script>
+  import { CITIES, resolveCityTime, formatCityTime } from '../lib/australian-time.mjs';
+  const form = document.querySelector<HTMLFormElement>('#city-time-form');
+  const source = document.querySelector<HTMLSelectElement>('#source-city')!;
+  const destination = document.querySelector<HTMLSelectElement>('#destination-city')!;
+  const date = document.querySelector<HTMLInputElement>('#source-date')!;
+  const time = document.querySelector<HTMLInputElement>('#source-time')!;
+  const occurrence = document.querySelector<HTMLSelectElement>('#clock-occurrence')!;
+  const repeatField = document.querySelector<HTMLElement>('#repeat-field')!;
+  const result = document.querySelector<HTMLElement>('#city-time-result')!;
+  const note = document.querySelector<HTMLElement>('#city-time-note')!;
+  function convert() {
+    try {
+      const from = CITIES[Number(source.value)];
+      const to = CITIES[Number(destination.value)];
+      const resolved = resolveCityTime(date.value, time.value, from[1], occurrence.value);
+      repeatField.hidden = !resolved.ambiguous;
+      result.textContent = `${from[0]}: ${formatCityTime(resolved.instant, from[1])} → ${to[0]}: ${formatCityTime(resolved.instant, to[1])}`;
+      note.textContent = resolved.ambiguous ? 'This clock time happens twice. Use the occurrence selector to choose the intended instant.' : 'Both dates are shown so you can spot a change of day. Time-zone rules come from your browser’s time-zone database.';
+      document.querySelectorAll<HTMLElement>('[data-city-output]').forEach(cell => {
+        cell.textContent = formatCityTime(resolved.instant, CITIES[Number(cell.dataset.cityOutput)][1]);
+      });
+    } catch (error) {
+      repeatField.hidden = true;
+      result.textContent = error instanceof Error ? error.message : 'Check the date and time.';
+      note.textContent = 'No conversion is shown for the current input. The city table has been cleared.';
+      document.querySelectorAll<HTMLElement>('[data-city-output]').forEach(cell => { cell.textContent = '—'; });
+    }
+  }
+  form?.addEventListener('submit', event => { event.preventDefault(); if (form.reportValidity()) convert(); });
+  form?.addEventListener('change', () => { if (form.checkValidity()) convert(); });
+</script>
+<style>
+  .city-tool{padding:26px;background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;margin:0 0 34px;min-width:0}
+  .tool-label{font-size:12px;font-weight:750;text-transform:uppercase;letter-spacing:.08em;color:#9a3412;margin:0 0 10px}
+  h2{font-size:24px;font-weight:750;line-height:1.3;margin-bottom:14px}p{line-height:1.7;margin:12px 0;color:#374151}
+  .fields{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}label{display:block;font-size:14px;font-weight:650;min-width:0}
+  select,input{display:block;margin-top:8px;padding:11px;width:100%;min-width:0;box-sizing:border-box;background:white;border:1px solid #d1d5db;border-radius:7px;color:#111827;font:inherit}
+  button{background:#c2410c;color:white;font-weight:700;padding:12px 20px;border-radius:7px;cursor:pointer}button:hover{background:#9a3412}
+  input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid #fb923c;outline-offset:3px}
+  .result{font-weight:750;font-size:20px;color:#9a3412}.repeat-field{margin-bottom:18px}[hidden]{display:none!important}
+  .table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}caption{text-align:left;font-weight:700;margin:20px 0 12px}
+  th,td{padding:11px;border-bottom:1px solid #fed7aa;line-height:1.6}thead{background:#ffedd5}noscript{display:block;font-size:13px;margin-top:16px}
+  @media(max-width:520px){.fields{grid-template-columns:1fr}.city-tool{padding:20px 16px}.result{font-size:18px}}
+</style>
