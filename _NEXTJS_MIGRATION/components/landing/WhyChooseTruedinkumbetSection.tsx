@@ -6,11 +6,16 @@ export default function WhyChooseTruedinkumbetSection() {
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-          Understand payments, offers and mobile access
-        </h2>
+            Top Reasons Australian Players Pick Truedinkumbet Over Other Casinos
+          </h2>
           <p className="text-gray-600 max-w-3xl mx-auto">
-          A useful casino guide should help you make sense of the details. These four areas cover operator information, payment progress, promotion conditions and mobile access, so you can find an answer before moving to the next step.
-        </p>
+            Australian players choose us because it offers higher RTP, faster
+            withdrawals, and more exclusive promotions than others. With
+            certified fair play, strong security, and wider sportsbook coverage,
+            we delivers a safer and more rewarding experience. This combination
+            of trust and performance makes us the top choice for online casino
+            players in Australia.
+          </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -32,41 +37,67 @@ export default function WhyChooseTruedinkumbetSection() {
 
           <div className="bg-white rounded-lg p-8 shadow-lg">
             <h3 className="text-xl font-bold text-gray-900 mb-4">
-          Deposits and withdrawals follow different steps
-        </h3>
+              Why Players Trust Truedinkumbet Over Competitors
+            </h3>
             <p className="text-gray-600 leading-relaxed mb-4">
-          A deposit is money sent into an account. A withdrawal is a separate request to send an available balance out. Payment acceptance, account review and the receiving provider's processing can happen at different times. A deposit method appearing in the cashier does not by itself confirm that the same route is available for withdrawals.
-        </p>
+              We consistently delivers higher RTP, better odds, faster
+              withdrawals, and more exclusive promotions. Where others limit
+              options, we provide broader sportsbook coverage and
+              industry-leading transparency. This commitment to excellence is
+              why we are recognized as the most reliable online casino
+              Australia.
+            </p>
             <p className="text-gray-600 leading-relaxed">
-          If a payment is pending, check the transaction history and keep the amount, time and payment reference together for support. The <a href="/e-wallet-casino/" className="text-orange-500 hover:underline">payment guide</a> explains what to compare across methods and what to check before repeating a transfer.
-        </p>
+              Our platform is secured with SSL encryption and advanced data
+              protection to safeguard every transaction. On average, 92% of
+              withdrawals are processed within 15 minutes, ensuring players
+              receive their winnings faster than on competing sites.
+            </p>
           </div>
 
           <div className="bg-white rounded-lg p-8 shadow-lg">
             <h3 className="text-xl font-bold text-gray-900 mb-4">
-          Look beyond the bonus headline
-        </h3>
+              Exclusive Truedinkumbet Promotions
+            </h3>
             <p className="text-gray-600 leading-relaxed mb-4">
-          The headline describes an offer; its terms explain how it works. Check who qualifies, the qualifying deposit, eligible games, wagering rules, maximum bet, expiry and any withdrawal cap. These details determine whether an offer fits the way you intend to use the account.
-        </p>
+              Start your journey with the 288% "Have You Truedinkumbet?" Welcome
+              Bonus, offering up to AUD2,880 with a 35x turnover requirement.
+              Members can also enjoy 188 free spins on slots and seasonal
+              rewards such as the Truedinkumbet Sports 2025 English Premier
+              League Promotion.
+            </p>
             <p className="text-gray-600 leading-relaxed mb-4">
-          A deposit match, free spins and cashback are different benefits. Read how each one is credited, what balance it creates and what must happen before that balance can be withdrawn. Use the terms attached to the specific offer you select.
-        </p>
+              Compared to other casinos, Truedinkumbet stands out clearly. We
+              gives players a 288% bonus up to AUD2,880 and processes 92% of
+              withdrawals in under 15 minutes across sports, live casino, slots,
+              and crypto games.
+            </p>
             <p className="text-gray-600 leading-relaxed">
-          See the <a href="https://truedinkumbet.com/promotion" className="text-orange-500 hover:underline">current Truedinkumbet promotions</a> for the offer available to your account.
-        </p>
+              This combination of generous promotions, faster payouts, and wider
+              coverage explains why players consistently prefer us.
+            </p>
           </div>
 
           <div className="bg-white rounded-lg p-8 shadow-lg">
             <h3 className="text-xl font-bold text-gray-900 mb-4">
-          Choose your mobile access
-        </h3>
+              Play Anywhere with the Truedinkumbet App
+            </h3>
             <p className="text-gray-600 leading-relaxed">
-          Use the <a href="/app-download/" className="text-orange-500 hover:underline">Truedinkumbet mobile access guide</a> to understand the download or browser option shown for your device. An Android installation file and a browser shortcut use different setup steps; follow the instructions for the option you choose.
-        </p>
+              Enjoy seamless betting across devices with the official{" "}
+              <a
+                href="https://www.truedinkumbeth5api.shop/uploads/appwrap.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-orange-500 hover:underline"
+              >
+                {"\u00A0"}Truedinkumbet App
+              </a>
+              , available for Android and iOS.
+            </p>
             <p className="text-gray-600 leading-relaxed mt-4">
-          For a sign-in or balance question, return to the account itself or the Info Centre. For an installation problem, note the device, browser and message shown so support can identify the step that needs attention.
-        </p>
+              Truedinkumbet is more than just a casino—it's a complete gaming
+              experience built on trust, speed, and player satisfaction.
+            </p>
           </div>
         </div>
       </div>

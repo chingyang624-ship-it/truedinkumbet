@@ -20,6 +20,77 @@ import GameProvidersSection from '@components/landing/GameProvidersSection';
 import VIPSection from '@components/landing/VIPSection';
 import MobileAppSection from '@components/landing/MobileAppSection';
 import FAQSection from '@components/landing/FAQSection';
+
+const homeStructuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://truedinkumbetaucasino.com/#organization",
+      "name": "Truedinkumbet",
+      "alternateName": [
+        "TruedinkumBet",
+        "True Dinkum Bet"
+      ],
+      "url": "https://truedinkumbetaucasino.com/",
+      "sameAs": [
+        "https://truedinkumbet.com/"
+      ],
+      "logo": "https://cdn.builder.io/api/v1/image/assets%2F4dfa7c46dbc1480caa7368c3233e05a7%2Ff1962e1f3aa94494a3e4dd6698ee54f7",
+      "description": "Truedinkumbet brand information, casino game categories, payments, promotions, mobile access and account help."
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://truedinkumbetaucasino.com/#website",
+      "url": "https://truedinkumbetaucasino.com/",
+      "name": "Truedinkumbet Australia",
+      "alternateName": [
+        "Truedinkumbet AU Casino",
+        "TruedinkumBet"
+      ],
+      "inLanguage": "en-AU",
+      "publisher": {
+        "@id": "https://truedinkumbetaucasino.com/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://truedinkumbetaucasino.com/#webpage",
+      "url": "https://truedinkumbetaucasino.com/",
+      "name": "Truedinkumbet Australia | Casino Games, Payments & Support",
+      "description": "Explore Truedinkumbet Australia: casino games, payment options, promotions and mobile access. Find brand information and links to your Truedinkumbet account.",
+      "inLanguage": "en-AU",
+      "isPartOf": {
+        "@id": "https://truedinkumbetaucasino.com/#website"
+      },
+      "about": {
+        "@id": "https://truedinkumbetaucasino.com/#organization"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How can I verify Truedinkumbet licensing and eligibility?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The operator publishes Anjouan licence number ALSI-202504032-FI2. Verify the current regulator record, operator terms and local eligibility before registering."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Truedinkumbet have an app?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, Truedinkumbet offers a dedicated mobile app for Android and iOS for a seamless gaming experience."
+          }
+        }
+      ]
+    }
+  ]
+};
+
 ---
 
 <Layout>
@@ -68,53 +139,8 @@ import FAQSection from '@components/landing/FAQSection';
     <Footer client:load />
   </div>
 
-  <script is:inline>
-    const jsonLd = {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "Organization",
-          "@id": "https://truedinkumbetaucasino.com/#organization",
-          name: "Truedinkumbet Australia",
-          url: "https://truedinkumbetaucasino.com/",
-          logo: "https://cdn.builder.io/api/v1/image/assets%2F4dfa7c46dbc1480caa7368c3233e05a7%2Ff1962e1f3aa94494a3e4dd6698ee54f7",
-          description:
-            "Practical Truedinkumbet guides for games, payment options, bonus terms, mobile access and account questions.",
-        },
-        {
-          "@type": "WebSite",
-          "@id": "https://truedinkumbetaucasino.com/#website",
-          url: "https://truedinkumbetaucasino.com/",
-          name: "Truedinkumbet AU Casino",
-          publisher: { "@id": "https://truedinkumbetaucasino.com/#organization" },
-        },
-        {
-          "@type": "FAQPage",
-          mainEntity: [
-            {
-              "@type": "Question",
-              name: "What licence information does Truedinkumbet publish?",
-              acceptedAnswer: {
-                "@type": "Answer",
-                text: "The operator publishes Anjouan licence number ALSI-202504032-FI2. Players should verify its current status with the operator and regulator before registering. An international licence does not itself establish authorisation in Australia or any other country.",
-              },
-            },
-            {
-              "@type": "Question",
-              name: "How do I find the right mobile installation instructions?",
-              acceptedAnswer: {
-                "@type": "Answer",
-                text: "Open the App Download guide and follow the option available for your device. An Android installation file and a browser shortcut have different setup steps. For an installation problem, note the device, browser and exact message shown before contacting support.",
-              },
-            },
-          ],
-        },
-      ],
-    };
-    
-    const script = document.createElement('script');
-    script.type = 'application/ld+json';
-    script.textContent = JSON.stringify(jsonLd);
-    document.head.appendChild(script);
-  </script>
+  <script
+    type="application/ld+json"
+    set:html={JSON.stringify(homeStructuredData).replace(/</g, '\\u003c')}
+  />
 </Layout>
