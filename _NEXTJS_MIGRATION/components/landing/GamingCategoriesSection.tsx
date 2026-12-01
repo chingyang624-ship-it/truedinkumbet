@@ -5,33 +5,33 @@ export default function GamingCategoriesSection() {
     {
       title: "Sports Betting",
       description:
-        "Bet on football, basketball, cricket, and more with smooth, real-time odds and live markets. Fast, secure, and built for players who want every match to matter.",
-      buttonText: "Place Bet",
-      link: "/sports",
+        "Explore the current sports channels and compare match-result, handicap and totals markets. Follow Australian cricket and tennis calendars with local start times.",
+      buttonText: "Explore Guide",
+      link: "/sports/",
       bgColor: "bg-blue-600",
     },
     {
       title: "Live Casino",
       description:
-        "Step into real-time tables with professional dealers and smooth HD streams. Blackjack, baccarat, roulette — all delivered with fast results and seamless play on any device.",
+        "Browse the current live-category providers and compare card, wheel and dice table rules. Check the selected format, timer and limits inside the provider lobby.",
       buttonText: "Play Now",
-      link: "/live-casino",
+      link: "/live-casino/",
       bgColor: "bg-purple-600",
     },
     {
       title: "Online Slots",
       description:
-        "Spin through a wide mix of slots with sharp visuals, high RTPs, and smooth mobile gameplay. Classic picks, modern hits, and new releases waiting for your next spin.",
-      buttonText: "Spin Now",
-      link: "/slots",
+        "Search the slot-provider directory, compare full game titles and match the cover to its provider. Read the selected edition's paytable and settings.",
+      buttonText: "Explore Guide",
+      link: "/slots/",
       bgColor: "bg-pink-600",
     },
     {
       title: "Fishing",
       description:
-        "Aim, shoot, and collect rewards in fast-paced fishing games filled with power-ups and big-win moments. Quick action, colorful effects, and nonstop fun across all devices.",
+        "Explore VPLUS, Joker, Dragoon Soft, VPower and Fa Chai fishing channels. Learn how aiming controls, cannon values, targets and game history work.",
       buttonText: "Play Now",
-      link: "/fishing",
+      link: "/fishing/",
       bgColor: "bg-cyan-600",
     },
     {

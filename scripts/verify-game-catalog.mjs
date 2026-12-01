@@ -36,6 +36,7 @@ assert.equal(catalog.providers.fishing.length,5);
 const home=decode(readFileSync('dist/index.html','utf8'));
 for(const name of ['Egypt Fire 2','Thunder Coins XXL','Pragmatic Play Live','SexyBCRT']) assert(home.includes(name),'Homepage sync: '+name);
 for(const oldName of ['Candy Bonanza','Triple Panda','Magical Lamp']) assert(!home.includes(oldName),'Outdated homepage game label: '+oldName);
+assert.equal((home.match(/data-overview-provider-id="/g)||[]).length,8,'Homepage provider overview');
 const slots=readFileSync('dist/slots/index.html','utf8');
 for(const game of catalog.featuredSlots) assert(decode(slots).includes(game.name),'Featured slot: '+game.name);
 assert(!/RTP:\s*97\.05|RTP 96\.73/.test(slots),'Unverified fixed RTP badge');
