@@ -4,9 +4,13 @@ on:
   push:
     branches:
       - main
+  pull_request:
+    branches:
+      - main
 
 jobs:
   build-and-deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
 
     steps:
@@ -37,3 +41,49 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./dist
           cname: truedinkumbetaucasino.com
+
+  validate-brand-homepage:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout proposed site
+        uses: actions/checkout@v4
+      - name: Install pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: 10.20.0
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install dependencies
+        run: pnpm install
+      - name: Build complete Astro site
+        run: pnpm run build
+        env:
+          NODE_OPTIONS: "--max-old-space-size=4096"
+      - name: Verify published homepage brand signals
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync } from 'node:fs';
+          const html = readFileSync('dist/index.html', 'utf8');
+          const assert = (condition, message) => { if (!condition) throw new Error(message); };
+          assert((html.match(/<h1\b/g) || []).length === 1, 'Expected a single H1');
+          assert(/<h1\b[^>]*>\s*Truedinkumbet Australia\s*<\/h1>/.test(html), 'Brand H1 missing');
+          assert(html.includes('<title>Truedinkumbet Australia | Casino Games, Payments &amp; Support</title>'), 'Brand title missing');
+          assert((html.match(/rel="canonical"/g) || []).length === 1, 'Expected one canonical');
+          assert(/<link[^>]*rel="canonical"[^>]*href="https:\/\/truedinkumbetaucasino.com\/"/.test(html), 'Canonical should stay on the landing homepage');
+          assert(!/<meta[^>]*name="robots"[^>]*content="[^"]*noindex/.test(html), 'Homepage must remain indexable');
+          assert(!/\b(?:bk8|vk8)\b/i.test(html), 'Unexpected other operator brand');
+          const scripts = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)];
+          assert(scripts.length === 1, 'Expected server-rendered structured data');
+          const graph = JSON.parse(scripts[0][1])['@graph'];
+          const website = graph.find(item => item['@type'] === 'WebSite');
+          const organization = graph.find(item => item['@type'] === 'Organization');
+          assert(website.name === 'Truedinkumbet Australia', 'Site name mismatch');
+          assert(website.url === 'https://truedinkumbetaucasino.com/', 'Site URL mismatch');
+          assert(organization.sameAs.includes('https://truedinkumbet.com/'), 'Account site relationship missing');
+          console.log('Complete build and homepage brand checks passed.');
+          NODE

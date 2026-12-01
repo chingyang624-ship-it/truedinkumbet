@@ -16,7 +16,7 @@ const pathname = Astro.url.pathname === '/'
 const canonicalUrl = new URL(pathname, siteUrl).toString();
 
 const routeDescriptions: Record<string, string> = {
-  '/': 'Independent information about Truedinkumbet casino games, sports betting, payment options, mobile access, account safety and responsible gambling for adult users.',
+  '/': 'Explore Truedinkumbet Australia: casino games, payment options, promotions and mobile access. Find brand information and links to your Truedinkumbet account.',
   '/about/': 'Learn what this Truedinkumbet information site covers, how its casino and betting guides are prepared, and where to verify current operator terms.',
   '/app-download/': 'A practical guide to Truedinkumbet mobile access, app installation, account security, updates and safer download checks for Android and iOS users.',
   '/crypto-casino/': 'Understand crypto casino deposits, withdrawals, wallet security, blockchain confirmations, fees and responsible play before using Bitcoin or USDT.',
@@ -33,7 +33,7 @@ const routeDescriptions: Record<string, string> = {
 };
 
 const {
-  title = 'Truedinkumbet Australia | Casino, Betting & Payment Guides',
+  title = 'Truedinkumbet Australia | Casino Games, Payments & Support',
   description = routeDescriptions[pathname] ?? 'Truedinkumbet casino and betting information, payment guides, account help and responsible gambling resources for adults.',
   image = 'https://static.gwvkyk.com/media/5307c1b56d296b57af7db.png',
   type = 'website',
@@ -60,7 +60,7 @@ const {
     
     <!-- OpenGraph -->
     <meta property="og:type" content={type} />
-    <meta property="og:site_name" content="Truedinkumbet Casino" />
+    <meta property="og:site_name" content="Truedinkumbet Australia" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
