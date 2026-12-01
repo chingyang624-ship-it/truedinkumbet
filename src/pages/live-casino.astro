@@ -3,50 +3,49 @@ import Layout from '../layouts/Layout.astro';
 import Header from '@components/Header';
 import Footer from '@components/Footer';
 import LiveCasinoHeroSection from '@components/livecasino/LiveCasinoHeroSection';
-import LiveCasinoIntroSection from '@components/livecasino/LiveCasinoIntroSection';
-import LiveCasinoWhyChooseSection from '@components/livecasino/LiveCasinoWhyChooseSection';
-import LiveCasinoPopularGamesSection from '@components/livecasino/LiveCasinoPopularGamesSection';
-import LiveCasinoMobileAppSection from '@components/livecasino/LiveCasinoMobileAppSection';
-import LiveCasinoFAQSection from '@components/livecasino/LiveCasinoFAQSection';
-import LiveCasinoAllProvidersGridSection from '@components/livecasino/LiveCasinoAllProvidersGridSection';
-import LiveCasinoAllGamesGridSection from '@components/livecasino/LiveCasinoAllGamesGridSection';
-import LiveCasinoComprehensiveSEOContent from '@components/livecasino/LiveCasinoComprehensiveSEOContent';
-import RelatedGamesSection from '@components/RelatedGamesSection';
+import GameProviderGrid from '@components/games/GameProviderGrid';
 
+import GameCategoryIntro from '../components/games/GameCategoryIntro.astro';
+import GameCategoryGuide from '../components/games/GameCategoryGuide.astro';
+import GameCategorySchema from '../components/games/GameCategorySchema.astro';
+import RelatedGamesSection from '@components/RelatedGamesSection';
+import catalog from '../data/game-catalog.json';
+import { categoryDetails } from '../data/game-category-content';
+const category = 'live' as const;
+const content = categoryDetails[category];
 const relatedGames = [
   {
-    title: "Online Slots",
-    href: "/slots",
-    image: "https://cdn.builder.io/api/v1/image/assets%2F4dfa7c46dbc1480caa7368c3233e05a7%2Fec5cb21e01854ffdbeca339002ba1d1e",
+    "title": "Online Slots",
+    "href": "/slots/",
+    "image": "https://cdn.builder.io/api/v1/image/assets%2F4dfa7c46dbc1480caa7368c3233e05a7%2Fec5cb21e01854ffdbeca339002ba1d1e",
+    "description": "Browse slot providers, featured game covers and the slot guide."
   },
   {
-    title: "Sports Betting",
-    href: "/sports",
-    image: "https://cdn.builder.io/api/v1/image/assets%2F4dfa7c46dbc1480caa7368c3233e05a7%2F5443f7041c3f4b079179c988f0da43b2",
+    "title": "Sports",
+    "href": "/sports/",
+    "image": "https://cdn.builder.io/api/v1/image/assets%2F4dfa7c46dbc1480caa7368c3233e05a7%2F5443f7041c3f4b079179c988f0da43b2",
+    "description": "Read sports market labels and Australian calendar guides."
   },
   {
-    title: "Fishing Games",
-    href: "/fishing",
-    image: "https://cdn.builder.io/api/v1/image/assets%2F4dfa7c46dbc1480caa7368c3233e05a7%2F159a9265e32840a3a0b88b88fc82f47f",
-  },
+    "title": "Fishing Games",
+    "href": "/fishing/",
+    "image": "https://cdn.builder.io/api/v1/image/assets%2F4dfa7c46dbc1480caa7368c3233e05a7%2F159a9265e32840a3a0b88b88fc82f47f",
+    "description": "Browse fish-shooting providers and learn the controls."
+  }
 ];
 ---
-
-<Layout title="Live Casino Australia | Real Dealer Games Guide">
+<Layout title={content.title} description={content.description}>
   <div class="min-h-screen flex flex-col">
     <Header client:load />
     <main class="flex-1 pt-16">
       <LiveCasinoHeroSection client:load />
-      <LiveCasinoIntroSection client:load />
-      <LiveCasinoWhyChooseSection client:load />
-      <LiveCasinoPopularGamesSection client:load />
-      <LiveCasinoMobileAppSection client:load />
-      <LiveCasinoFAQSection client:load />
-      <LiveCasinoAllProvidersGridSection client:load />
-      <LiveCasinoAllGamesGridSection client:load />
-      <LiveCasinoComprehensiveSEOContent client:load />
+      <GameCategoryIntro category={category} />
+      <GameProviderGrid client:load entries={catalog.providers[category]} category={category} heading={content.providerHeading} description={content.providerIntro} />
+      
+      <GameCategoryGuide category={category} />
       <RelatedGamesSection client:load relatedGames={relatedGames} />
     </main>
     <Footer client:load />
   </div>
+  <GameCategorySchema category={category} path="/live-casino/" />
 </Layout>

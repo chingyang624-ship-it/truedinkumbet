@@ -1,0 +1,412 @@
+{
+  "updated": "2026-12-02",
+  "source": "https://truedinkumbet.com/",
+  "providers": {
+    "live": [
+      {
+        "id": "live-1",
+        "name": "Pragmatic Play Live",
+        "image": "https://xt30sf.b-cdn.net/media/9489d17b405a62b9c615d.png"
+      },
+      {
+        "id": "live-2",
+        "name": "Spribe",
+        "image": "https://xt30sf.b-cdn.net/media/7a57b75b405a6ea9f3376.png"
+      },
+      {
+        "id": "live-3",
+        "name": "Microgaming Live",
+        "image": "https://xt30sf.b-cdn.net/media/40e542fb405a605970d16.png"
+      },
+      {
+        "id": "live-4",
+        "name": "SexyBCRT",
+        "image": "https://xt30sf.b-cdn.net/media/4647bdba405a6f3a95c18.png"
+      }
+    ],
+    "slots": [
+      {
+        "id": "slots-1",
+        "name": "BNG",
+        "image": "https://xt30sf.b-cdn.net/media/bc8797625f4a6679c5a81.png"
+      },
+      {
+        "id": "slots-2",
+        "name": "Advantplay",
+        "image": "https://xt30sf.b-cdn.net/media/e3f430025f4a6b8c3b211.png"
+      },
+      {
+        "id": "slots-3",
+        "name": "EVO888H5",
+        "image": "https://xt30sf.b-cdn.net/media/b7c8e2f15f4a680422804.png"
+      },
+      {
+        "id": "slots-4",
+        "name": "EVO888H5 1:100",
+        "image": "https://xt30sf.b-cdn.net/media/c301003c030b6da4f26c4.png"
+      },
+      {
+        "id": "slots-5",
+        "name": "VPLUS",
+        "image": "https://xt30sf.b-cdn.net/media/7a696aef005a6aea232ce.png"
+      },
+      {
+        "id": "slots-6",
+        "name": "Pragmatic Play",
+        "image": "https://xt30sf.b-cdn.net/media/307317435f4a682a53bd6.png"
+      },
+      {
+        "id": "slots-7",
+        "name": "Aristocrat",
+        "image": "https://xt30sf.b-cdn.net/media/a51e3346ec6a68657c064.png"
+      },
+      {
+        "id": "slots-8",
+        "name": "Croco Gaming",
+        "image": "https://xt30sf.b-cdn.net/media/e2177c9e0d6a6491faf93.png"
+      },
+      {
+        "id": "slots-9",
+        "name": "JILI 1:100",
+        "image": "https://xt30sf.b-cdn.net/media/d37e3fa1415a6f5d8385e.png"
+      },
+      {
+        "id": "slots-10",
+        "name": "JILI 1:1",
+        "image": "https://xt30sf.b-cdn.net/media/01f82fc25f4a60f04f90d.png"
+      },
+      {
+        "id": "slots-11",
+        "name": "AFB Gaming",
+        "image": "https://xt30sf.b-cdn.net/media/6835278f5f4a6d47be37a.png"
+      },
+      {
+        "id": "slots-12",
+        "name": "Imperium Games",
+        "image": "https://xt30sf.b-cdn.net/media/e52b57035f4a65ce186ff.png"
+      },
+      {
+        "id": "slots-13",
+        "name": "Booming Games",
+        "image": "https://xt30sf.b-cdn.net/media/fad6ad77105a6b6a75c09.png"
+      },
+      {
+        "id": "slots-14",
+        "name": "VPower",
+        "image": "https://xt30sf.b-cdn.net/media/c8cc5f125f4a6278cf2d2.png"
+      },
+      {
+        "id": "slots-15",
+        "name": "Gamzix",
+        "image": "https://xt30sf.b-cdn.net/media/e7dadbe6105a6b60ebd98.png"
+      },
+      {
+        "id": "slots-16",
+        "name": "2J",
+        "image": "https://xt30sf.b-cdn.net/media/b46027425f4a69e9e5483.png"
+      },
+      {
+        "id": "slots-17",
+        "name": "Nolimit City",
+        "image": "https://xt30sf.b-cdn.net/media/81251dd7a1ba60ca0cde1.png"
+      },
+      {
+        "id": "slots-18",
+        "name": "Acewin",
+        "image": "https://xt30sf.b-cdn.net/media/3ade72bc5f4a6b7e42498.png"
+      },
+      {
+        "id": "slots-19",
+        "name": "Platipus",
+        "image": "https://xt30sf.b-cdn.net/media/51611b74a48a63342228f.webp"
+      },
+      {
+        "id": "slots-20",
+        "name": "BGaming",
+        "image": "https://xt30sf.b-cdn.net/media/ca9bbcb0b1ba63dd9cd4d.png"
+      },
+      {
+        "id": "slots-21",
+        "name": "SABA Play",
+        "image": "https://xt30sf.b-cdn.net/media/3cd6566c21ba6ec59e4e4.png"
+      },
+      {
+        "id": "slots-22",
+        "name": "Joker",
+        "image": "https://xt30sf.b-cdn.net/media/94096f30105a6113e6e1b.png"
+      },
+      {
+        "id": "slots-23",
+        "name": "Realtime Gaming",
+        "image": "https://xt30sf.b-cdn.net/media/c93375c67d8a6178be111.webp"
+      },
+      {
+        "id": "slots-24",
+        "name": "NextSpin",
+        "image": "https://xt30sf.b-cdn.net/media/986b5ce35f4a6ebc6e306.png"
+      },
+      {
+        "id": "slots-25",
+        "name": "Vertex Play",
+        "image": "https://xt30sf.b-cdn.net/media/994f2aa3f3ba63a9e2600.png"
+      },
+      {
+        "id": "slots-26",
+        "name": "Play'n GO",
+        "image": "https://xt30sf.b-cdn.net/media/c2186920105a6af0172aa.png"
+      },
+      {
+        "id": "slots-27",
+        "name": "VoltEnt",
+        "image": "https://xt30sf.b-cdn.net/media/f1dac1355f4a65be83486.png"
+      },
+      {
+        "id": "slots-28",
+        "name": "JDB",
+        "image": "https://xt30sf.b-cdn.net/media/b87a0b0c405a6afaf2f75.png"
+      },
+      {
+        "id": "slots-29",
+        "name": "Evoplay",
+        "image": "https://xt30sf.b-cdn.net/media/2d90f9d45f4a62920eefb.png"
+      },
+      {
+        "id": "slots-30",
+        "name": "Yggdrasil",
+        "image": "https://xt30sf.b-cdn.net/media/142d96545f4a63aa45288.png"
+      },
+      {
+        "id": "slots-31",
+        "name": "FAST",
+        "image": "https://xt30sf.b-cdn.net/media/80e4639a405a6b5c71b04.png"
+      },
+      {
+        "id": "slots-32",
+        "name": "Novomatic",
+        "image": "https://xt30sf.b-cdn.net/media/76e872445f4a62928cd88.png"
+      },
+      {
+        "id": "slots-33",
+        "name": "Fa Chai",
+        "image": "https://xt30sf.b-cdn.net/media/ba75cfd7105a6f6f4c64e.png"
+      },
+      {
+        "id": "slots-34",
+        "name": "ACE333",
+        "image": "https://xt30sf.b-cdn.net/media/1d92b0a45f4a64ebff632.png"
+      },
+      {
+        "id": "slots-35",
+        "name": "Hacksaw Gaming",
+        "image": "https://xt30sf.b-cdn.net/media/190706c1105a6e65e5345.png"
+      },
+      {
+        "id": "slots-36",
+        "name": "Betsoft",
+        "image": "https://xt30sf.b-cdn.net/media/acc514ea5f4a6b190f74d.png"
+      },
+      {
+        "id": "slots-37",
+        "name": "KA Gaming",
+        "image": "https://xt30sf.b-cdn.net/media/e73b6342105a67bd38d4c.png"
+      },
+      {
+        "id": "slots-38",
+        "name": "CQ9",
+        "image": "https://xt30sf.b-cdn.net/media/2a46bd6c5f4a6d232bb16.png"
+      },
+      {
+        "id": "slots-39",
+        "name": "Lai Fa Chai",
+        "image": "https://xt30sf.b-cdn.net/media/3fa9c53b5f4a686328c95.png"
+      },
+      {
+        "id": "slots-40",
+        "name": "PG Soft",
+        "image": "https://xt30sf.b-cdn.net/media/2890055b5f4a631d0f09d.png"
+      },
+      {
+        "id": "slots-41",
+        "name": "Funky Games",
+        "image": "https://xt30sf.b-cdn.net/media/59ca0a9b5f4a6b72fcd1e.png"
+      },
+      {
+        "id": "slots-42",
+        "name": "YGR",
+        "image": "https://xt30sf.b-cdn.net/media/a3d250bb5f4a6c98b2589.png"
+      },
+      {
+        "id": "slots-43",
+        "name": "Lucky365",
+        "image": "https://xt30sf.b-cdn.net/media/d2872a4c5f4a689b4f719.png"
+      },
+      {
+        "id": "slots-44",
+        "name": "Microgaming",
+        "image": "https://xt30sf.b-cdn.net/media/892883635f4a67508d6cc.png"
+      },
+      {
+        "id": "slots-45",
+        "name": "Yellow Bat",
+        "image": "https://xt30sf.b-cdn.net/media/4535860d5f4a6d545e907.png"
+      },
+      {
+        "id": "slots-46",
+        "name": "Dragoon Soft",
+        "image": "https://xt30sf.b-cdn.net/media/07a5162d5f4a6abc20c6b.png"
+      },
+      {
+        "id": "slots-47",
+        "name": "Pegasus",
+        "image": "https://xt30sf.b-cdn.net/media/87d2dca16f4a64723ec9f.png"
+      },
+      {
+        "id": "slots-48",
+        "name": "Betora",
+        "image": "https://xt30sf.b-cdn.net/media/9fd7dca7658a631413867.png"
+      },
+      {
+        "id": "slots-49",
+        "name": "Popiplay",
+        "image": "https://xt30sf.b-cdn.net/media/f8d44dba5f4a64696d524.png"
+      },
+      {
+        "id": "slots-50",
+        "name": "RubyPlay",
+        "image": "https://xt30sf.b-cdn.net/media/233149555f4a6efc570e3.png"
+      },
+      {
+        "id": "slots-51",
+        "name": "PopOK Gaming",
+        "image": "https://xt30sf.b-cdn.net/media/537a9c955f4a663bde63f.png"
+      },
+      {
+        "id": "slots-52",
+        "name": "PlayStar",
+        "image": "https://xt30sf.b-cdn.net/media/cf341c6d5f4a6b6761687.png"
+      },
+      {
+        "id": "slots-53",
+        "name": "Habanero",
+        "image": "https://xt30sf.b-cdn.net/media/09b787e3105a6c298f91f.png"
+      },
+      {
+        "id": "slots-54",
+        "name": "Spadegaming",
+        "image": "https://xt30sf.b-cdn.net/media/0b2477ee5f4a62875127a.png"
+      },
+      {
+        "id": "slots-55",
+        "name": "Big Win Gaming",
+        "image": "https://xt30sf.b-cdn.net/media/2e21050f5f4a60ef3c617.png"
+      },
+      {
+        "id": "slots-56",
+        "name": "Bigpot Gaming",
+        "image": "https://xt30sf.b-cdn.net/media/3b8c79735f4a6c68bc05c.png"
+      },
+      {
+        "id": "slots-57",
+        "name": "XE88",
+        "image": "https://xt30sf.b-cdn.net/media/bd82a9dd5f4a6f15ada1e.png"
+      },
+      {
+        "id": "slots-58",
+        "name": "Rich Gaming",
+        "image": "https://xt30sf.b-cdn.net/media/d2190ffd5f4a6ea406025.png"
+      },
+      {
+        "id": "slots-59",
+        "name": "ClotPlay",
+        "image": "https://xt30sf.b-cdn.net/media/f35e691e5f4a6b8eac30a.png"
+      },
+      {
+        "id": "slots-60",
+        "name": "WOW Gaming",
+        "image": "https://xt30sf.b-cdn.net/media/3e5db78e5f4a6a81e3ca8.png"
+      },
+      {
+        "id": "slots-61",
+        "name": "iBex Game Soft",
+        "image": "https://xt30sf.b-cdn.net/media/1b311b6b5f4a6b15d847f.png"
+      }
+    ],
+    "fishing": [
+      {
+        "id": "fishing-1",
+        "name": "VPLUS Fishing",
+        "image": "https://xt30sf.b-cdn.net/media/3ac7b415105a64d4721b0.png"
+      },
+      {
+        "id": "fishing-2",
+        "name": "Joker Fishing",
+        "image": "https://xt30sf.b-cdn.net/media/5ef2ee15105a6df17d4cb.png"
+      },
+      {
+        "id": "fishing-3",
+        "name": "Dragoon Soft Fishing",
+        "image": "https://xt30sf.b-cdn.net/media/890b6e25105a67ad55469.png"
+      },
+      {
+        "id": "fishing-4",
+        "name": "VPower Fishing",
+        "image": "https://xt30sf.b-cdn.net/media/dc00bb35105a6bd3575b2.png"
+      },
+      {
+        "id": "fishing-5",
+        "name": "Fa Chai Fishing",
+        "image": "https://xt30sf.b-cdn.net/media/3e903165105a66d462493.png"
+      }
+    ],
+    "sports": [
+      {
+        "id": "sports-1",
+        "name": "M9BET",
+        "image": "https://xt30sf.b-cdn.net/media/eb59c487705a6c1953dd6.png"
+      },
+      {
+        "id": "sports-2",
+        "name": "WWS",
+        "image": "https://xt30sf.b-cdn.net/media/ea7cdc87705a6b4755596.png"
+      }
+    ]
+  },
+  "featuredSlots": [
+    {
+      "name": "Egypt Fire 2",
+      "provider": "BNG",
+      "image": "https://xt30sf.b-cdn.net/media/6c116efe94f96b6bfd349.png",
+      "description": "The Truedinkumbet-branded cover displayed in the BNG lobby. Open the game information to check the rules and feature details for this version."
+    },
+    {
+      "name": "Thunder Coins XXL",
+      "provider": "BNG",
+      "image": "https://cdn.builder.io/api/v1/image/assets%2F4dfa7c46dbc1480caa7368c3233e05a7%2Fc1f22ae8e0cb4b72ac18d2e3d886314b",
+      "description": "A coin-themed slot shown with its Hold and Win artwork. Read the in-game paytable for the active feature and wager settings."
+    },
+    {
+      "name": "Coin Strike 2",
+      "provider": "BNG",
+      "image": "https://cdn.builder.io/api/v1/image/assets%2F4dfa7c46dbc1480caa7368c3233e05a7%2F2d750595f6854b1ebec8d6a1de0f6e05",
+      "description": "A separate title from the Coin Strike family. Match the full title and cover before comparing it with an XXL or Multicoin edition."
+    },
+    {
+      "name": "Cash Coin",
+      "provider": "JILI",
+      "image": "https://cdn.builder.io/api/v1/image/assets%2F4dfa7c46dbc1480caa7368c3233e05a7%2F2aac83baa38f45a893130b9537416678",
+      "description": "A JILI slot with coin and wealth-themed artwork. Check the selected wager and game information before starting a session."
+    },
+    {
+      "name": "Pirate Queen 2",
+      "provider": "JILI",
+      "image": "https://cdn.builder.io/api/v1/image/assets%2F4dfa7c46dbc1480caa7368c3233e05a7%2Fdea56528893740118078f68cd11c8549",
+      "description": "The sequel identified by the number 2 on the cover. Use that version name when searching the provider lobby or asking about a game."
+    },
+    {
+      "name": "Treasure Aztec",
+      "provider": "VPLUS",
+      "image": "https://cdn.builder.io/api/v1/image/assets%2F4dfa7c46dbc1480caa7368c3233e05a7%2F6aa8e0ce5b74489bbae7a48bdbf52db6",
+      "description": "An Aztec-themed slot from the catalogue's VPLUS channel. Check the title, rules and selected currency inside the game."
+    }
+  ]
+}
