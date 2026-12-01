@@ -8,7 +8,7 @@ export default function GameProviderGrid({entries, heading, description, categor
   return <section className="py-12 px-4 bg-gray-50" id="provider-directory" aria-labelledby="provider-directory-heading">
     <div className="max-w-7xl mx-auto">
       <div className="flex flex-col md:flex-row gap-6 md:items-end md:justify-between mb-8">
-        <div className="max-w-3xl"><p className="text-sm font-semibold text-orange-700 mb-3">Current lobby directory · 2 December 2026</p><h2 id="provider-directory-heading" className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">{heading}</h2><p className="text-gray-600 leading-relaxed">{description}</p></div>
+        <div className="max-w-3xl min-w-0 flex-1"><p className="text-sm font-semibold text-orange-700 mb-3">Current lobby directory · 2 December 2026</p><h2 id="provider-directory-heading" className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">{heading}</h2><p className="text-gray-600 leading-relaxed">{description}</p></div>
         {entries.length > 8 && <div className="w-full md:w-72 flex-shrink-0"><label htmlFor="provider-search" className="block text-sm font-semibold text-gray-700 mb-2">Find a provider</label><input id="provider-search" type="search" value={query} onChange={event=>setQuery(event.target.value)} placeholder="Search slot providers" className="w-full bg-white border border-gray-300 rounded-lg p-3 text-gray-900 focus:outline-orange-500" /></div>}
       </div>
       <p role="status" aria-live="polite" className="text-sm text-gray-500 mb-6">{filtered.length} of {entries.length} provider entries</p>

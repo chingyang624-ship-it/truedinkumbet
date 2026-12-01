@@ -1,6 +1,9 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import assert from 'node:assert/strict';
 const catalog = JSON.parse(readFileSync('src/data/game-catalog.json','utf8'));
+const css = readdirSync('dist/_astro').filter(file=>file.endsWith('.css')).map(file=>readFileSync('dist/_astro/'+file,'utf8')).join('\n');
+assert(css.includes('.md\\:w-72'), 'Active React component responsive search width is missing');
+assert(css.includes('.lg\\:grid-cols-6'), 'Active React component provider grid breakpoint is missing');
 const routes = {slots:'/slots/',live:'/live-casino/',sports:'/sports/',fishing:'/fishing/'};
 const site='https://truedinkumbetaucasino.com';
 const sitemap=readFileSync('dist/sitemap.xml','utf8');
