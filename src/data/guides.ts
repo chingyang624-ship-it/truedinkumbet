@@ -221,7 +221,7 @@ export const guides: Guide[] = [
         "url": "https://www.cricket.com.au/news/4612991/wbbl12-womens-big-bash-league-fun-home-finals-schedule-broadcast-reserve-days-tickets-watch-buy-sixers-scorchers-heat-strikers-renegades"
       }
     ]
-  }
+  },
   ...growthGuides,
 ];
 export const guidePath = (slug: string) => `/guides/${slug}/`;
