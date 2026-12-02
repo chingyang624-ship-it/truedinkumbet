@@ -16,8 +16,8 @@ const pathname = Astro.url.pathname === '/'
 const canonicalUrl = new URL(pathname, siteUrl).toString();
 
 const routeDescriptions: Record<string, string> = {
-  '/': 'Explore Truedinkumbet Australia: casino games, payment options, promotions and mobile access. Find brand information and links to your Truedinkumbet account.',
-  '/about/': 'Learn what this Truedinkumbet information site covers, how its casino and betting guides are prepared, and where to verify current operator terms.',
+  '/': 'TruedinkumBet game guides, payment explanations and account help. Find the official TruedinkumBet website, login and customer-support links.',
+  '/about/': 'Find TruedinkumBet brand information, its official account website, customer-support links and the purpose of this game and payment guide site.',
   '/app-download/': 'A practical guide to Truedinkumbet mobile access, app installation, account security, updates and safer download checks for Android and iOS users.',
   '/crypto-casino/': 'Understand crypto casino deposits, withdrawals, wallet security, blockchain confirmations, fees and responsible play before using Bitcoin or USDT.',
   '/e-wallet-casino/': 'Compare common casino e-wallets, deposit and withdrawal steps, processing times, fees, verification and account-security considerations.',
@@ -33,7 +33,7 @@ const routeDescriptions: Record<string, string> = {
 };
 
 const {
-  title = 'Truedinkumbet Australia | Casino Games, Payments & Support',
+  title = 'TruedinkumBet Guides | Games, Payments & Account Help',
   description = routeDescriptions[pathname] ?? 'Truedinkumbet casino and betting information, payment guides, account help and responsible gambling resources for adults.',
   image = 'https://static.gwvkyk.com/media/5307c1b56d296b57af7db.png',
   type = 'website',
@@ -49,7 +49,7 @@ const {
     <meta name="theme-color" content="#1f2937" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="author" content="Truedinkumbet Australia Team" />
+    <meta name="author" content="TruedinkumBet" />
     <meta
       name="robots"
       content={indexable
@@ -60,7 +60,7 @@ const {
     
     <!-- OpenGraph -->
     <meta property="og:type" content={type} />
-    <meta property="og:site_name" content="Truedinkumbet Australia" />
+    <meta property="og:site_name" content="TruedinkumBet Guides" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
@@ -80,3 +80,4 @@ const {
     <slot />
   </body>
 </html>
+

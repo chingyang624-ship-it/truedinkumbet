@@ -119,6 +119,7 @@ export default function Footer() {
               <h3 className="text-base font-semibold text-black mb-4">Info</h3>
               <div className="space-y-2">
                 {[
+                  { name: "TruedinkumBet Official Website", href: "https://truedinkumbet.com/" },
                   { name: "About Us", href: "/about" },
                   { name: "Info Centre", href: "/info-centre" },
                   { name: "Crypto Casino", href: "/crypto-casino" },
@@ -330,3 +331,4 @@ export default function Footer() {
     </footer>
   );
 }
+

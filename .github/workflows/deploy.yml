@@ -82,8 +82,8 @@ jobs:
           const html = readFileSync('dist/index.html', 'utf8');
           const assert = (condition, message) => { if (!condition) throw new Error(message); };
           assert((html.match(/<h1\b/g) || []).length === 1, 'Expected a single H1');
-          assert(/<h1\b[^>]*>\s*Truedinkumbet Australia\s*<\/h1>/.test(html), 'Brand H1 missing');
-          assert(html.includes('<title>Truedinkumbet Australia | Casino Games, Payments &amp; Support</title>'), 'Brand title missing');
+          assert(/<h1\b[^>]*>\s*TruedinkumBet Guides\s*<\/h1>/.test(html), 'Brand H1 missing');
+          assert(html.includes('<title>TruedinkumBet Guides | Games, Payments &amp; Account Help</title>'), 'Brand title missing');
           assert((html.match(/rel="canonical"/g) || []).length === 1, 'Expected one canonical');
           assert(/<link[^>]*rel="canonical"[^>]*href="https:\/\/truedinkumbetaucasino.com\/"/.test(html), 'Canonical should stay on the landing homepage');
           assert(!/<meta[^>]*name="robots"[^>]*content="[^"]*noindex/.test(html), 'Homepage must remain indexable');
@@ -93,13 +93,19 @@ jobs:
           const graph = JSON.parse(scripts[0][1])['@graph'];
           const website = graph.find(item => item['@type'] === 'WebSite');
           const organization = graph.find(item => item['@type'] === 'Organization');
-          assert(website.name === 'Truedinkumbet Australia', 'Site name mismatch');
+          assert(website.name === 'TruedinkumBet Guides', 'Site name mismatch');
           assert(website.url === 'https://truedinkumbetaucasino.com/', 'Site URL mismatch');
-          assert(organization.sameAs.includes('https://truedinkumbet.com/'), 'Account site relationship missing');
+          assert(organization['@id'] === 'https://truedinkumbet.com/#organization', 'Shared brand identity missing');
+          assert(organization.url === 'https://truedinkumbet.com/', 'Main account website missing');
+          assert(organization.sameAs.includes('https://truedinkumbetaucasino.com/'), 'Guide website relationship missing');
+          for (const url of ['https://truedinkumbet.com/', 'https://truedinkumbet.com/login', 'https://truedinkumbet.com/chatroom']) {
+            assert(html.includes('href="' + url + '"'), 'Official website navigation missing: ' + url);
+          }
           console.log('Complete build and homepage brand checks passed.');
           NODE
       - name: Verify Australia content and metadata
         run: node scripts/verify-au-content.mjs
       - name: Verify game directory pages and image availability
         run: node scripts/verify-game-catalog.mjs --assets
+
 

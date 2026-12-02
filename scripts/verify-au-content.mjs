@@ -31,7 +31,8 @@ for (const path of paths) {
 }
 assert(home.replace(/&amp;/g, '&').includes('Australian sport & payment guides'), 'Homepage guide entry missing');
 assert(home.includes('/guides/'), 'Guides not linked from homepage');
-assert(sitemap.includes('<loc>' + site + '/about/</loc>\n    <lastmod>2026-08-10</lastmod>'), 'Untouched page date changed');
+assert(sitemap.includes('<loc>' + site + '/about/</loc>\n    <lastmod>2026-12-02</lastmod>'), 'Updated About page date missing');
+assert(sitemap.includes('<loc>' + site + '/terms-conditions/</loc>\n    <lastmod>2026-08-10</lastmod>'), 'Untouched page date changed');
 const final = new Date('2026-12-05T08:20:00Z');
 for (const [zone, expected] of [['Australia/Sydney','19:20'],['Australia/Brisbane','18:20'],['Australia/Adelaide','18:50'],['Australia/Darwin','17:50'],['Australia/Perth','16:20']]) {
   const actual = new Intl.DateTimeFormat('en-AU',{timeZone:zone,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(final);
