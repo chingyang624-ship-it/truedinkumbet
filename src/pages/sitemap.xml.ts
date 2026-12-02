@@ -8,7 +8,7 @@ import {
 
 const SITE_URL = 'https://truedinkumbetaucasino.com';
 const LAST_MODIFIED = '2026-08-10';
-const refreshedPaths = new Set(['/', '/app-download/', '/e-wallet-casino/', '/guides/', '/slots/', '/live-casino/', '/sports/', '/fishing/']);
+const refreshedPaths = new Set(['/', '/about/', '/app-download/', '/e-wallet-casino/', '/guides/', '/slots/', '/live-casino/', '/sports/', '/fishing/']);
 const guidePaths = guides.map(guide => guidePath(guide.slug));
 
 const staticPaths = [
@@ -46,4 +46,5 @@ export const GET: APIRoute = () => {
     },
   );
 };
+
 
